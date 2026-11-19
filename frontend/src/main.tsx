@@ -1,7 +1,20 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import App from "./App";
+import { ErrorBoundary } from "./app/ErrorBoundary";
+import { ThemeProvider } from "./app/ThemeProvider";
+import { AppShell } from "./components/layout/AppShell";
+import HomePage from "./pages/HomePage";
+import "./styles/global.css";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppShell />,
+    children: [{ index: true, element: <HomePage /> }],
+  },
+]);
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
@@ -10,6 +23,10 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <ThemeProvider>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

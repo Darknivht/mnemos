@@ -13,12 +13,20 @@ export default defineConfig({
       "/api": {
         target: "http://127.0.0.1:8000",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ""),
+      },
+      "/health": {
+        target: "http://127.0.0.1:8000",
+        changeOrigin: true,
       },
     },
   },
   test: {
     environment: "jsdom",
+    // Node 26 defines an experimental localStorage global that shadows
+    // jsdom's implementation; give jsdom a real URL so its storage works.
+    environmentOptions: {
+      jsdom: { url: "http://localhost/" },
+    },
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
   },

@@ -13,7 +13,7 @@ export interface FrontendConfig {
   supabaseUrl: string;
   /** Supabase anon/publishable key (public by design; protected by RLS). */
   supabaseAnonKey: string;
-  /** Backend API base path. Defaults to the dev-server proxy. */
+  /** Backend API base path. "" = same-origin (dev proxy handles /api and /health). */
   apiBasePath: string;
 }
 
@@ -28,7 +28,7 @@ export function readConfig(env: Record<string, string | undefined>): FrontendCon
   return {
     supabaseUrl: (env.VITE_SUPABASE_URL ?? "").trim().replace(/\/+$/, ""),
     supabaseAnonKey: (env.VITE_SUPABASE_ANON_KEY ?? "").trim(),
-    apiBasePath: (env.VITE_API_BASE_PATH ?? "/api").trim(),
+    apiBasePath: (env.VITE_API_BASE_PATH ?? "").trim().replace(/\/+$/, ""),
   };
 }
 

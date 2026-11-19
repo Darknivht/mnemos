@@ -11,7 +11,7 @@ describe("readConfig", () => {
     const config = readConfig({});
     expect(config.supabaseUrl).toBe("");
     expect(config.supabaseAnonKey).toBe("");
-    expect(config.apiBasePath).toBe("/api");
+    expect(config.apiBasePath).toBe("");
     expect(isSupabaseConfigured(config)).toBe(false);
   });
 
