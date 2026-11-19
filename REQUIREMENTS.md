@@ -27,9 +27,9 @@ foundation-level configuration/secret behaviours noted below.
 
 | ID | Requirement (abridged — full text in blueprint §2.1) | Pri | Obj | Phase | Status |
 |---|---|---|---|---|---|
-| FR-001 | Create, list, select workspaces | M | O2,O4 | 1 | pending |
+| FR-001 | Create, list, select workspaces | M | O2,O4 | 1 | API implemented+tested (1B); UI list/create (1C); DB execution pending credentials |
 | FR-002 | All records scoped to exactly one workspace | M | O3 | 1 | pending |
-| FR-003 | Server-side rejection of cross-workspace access | M | O2 | 1 | pending |
+| FR-003 | Server-side rejection of cross-workspace access | M | O2 | 1 | JWT verification + service ownership tests pass (1B); RLS integration tests written, execution pending credentials |
 | FR-004 | Workspace creation time and owner recorded | S | O3 | 1 | pending |
 
 ### Ingestion (Phase 1)

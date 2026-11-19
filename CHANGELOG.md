@@ -10,6 +10,23 @@ product increment; the project does not use semantic-release automation.
 
 ## [Unreleased]
 
+### Added — Phase 1C: responsive application shell (2026-11-19)
+
+- Full shell: sidebar navigation (Home, Knowledge Workspace, Conversations, Agents,
+  Sources & Evidence, Settings), mobile drawer, UserMenu with real session state.
+- Home: product identity, real entry points, honest empty states, live system status.
+- Conversations: shared components (header, message list, composer, evidence placeholders)
+  supporting orchestrated and direct-specialist modes; execution honestly disabled.
+- Agents: directory of the four blueprint components with responsibilities, all labelled
+  planned/not operational.
+- Workspace: real list/create against the protected API when signed in; honest states
+  otherwise; knowledge areas clearly labelled upcoming.
+- Settings: working theme preference (light/dark/system) and account actions.
+- Accessibility: Lighthouse accessibility 100 / best-practices 100; muted-text contrast
+  fixed to ≥4.5:1 in both themes.
+- Responsive verified at 1440/1024/768/390/360 px on all routes (no overflow).
+- Frontend tests: 39 passing (was 27).
+
 ### Added — Phase 1B: Supabase integration and database architecture (2026-11-19)
 
 - Migrations (non-destructive, reviewed, NOT applied remotely): foundational schema

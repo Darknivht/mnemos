@@ -184,5 +184,10 @@ flowchart TB
   repository/service/route layer for identity + workspaces; frontend auth sessions,
   sign-in page, user menu; 11 RLS/storage integration tests written (skip without a
   Supabase stack — Docker/credentials unavailable on this machine).
+- **Phase 1C (complete):** responsive application shell (sidebar/drawer, 6 routes), home
+  with live status, conversation components for both modes (execution honestly disabled),
+  agent directory (4 blueprint components, labelled planned), workspace UI wired to the
+  protected API, working theme settings; Lighthouse accessibility 100; responsive verified
+  at 1440/1024/768/390/360 px.
 - **Not implemented:** everything labelled "future"/"Phase n" above — ingestion,
-  retrieval, agents, chat, corrections; workspace UI wiring arrives in 1C.
+  retrieval, agents, chat execution, corrections.

@@ -3,8 +3,8 @@
 Persistent status record. Items are marked complete **only** when acceptance criteria are
 verified. Updated at every task boundary.
 
-- **Current phase:** 1 — Application Foundation (subphases 1A ✅ / 1B ✅code / 1C ⏳)
-- **Current task:** Phase 1C — application shell and responsive UX
+- **Current phase:** 1 — Application Foundation — **1A ✅ / 1B ✅ code (DB verification pending credentials) / 1C ✅**
+- **Current task:** Phase 1 complete; awaiting owner approval for the next milestone
 - **Last updated:** 2026-11-19
 
 ## Phase 1A checklist — ✅ COMPLETE (verified 2026-11-19)
@@ -24,6 +24,24 @@ tsc/vitest **25 passed** + production build; live integration verified in browse
 (network: GET /health 200, GET /api/v1/meta 200 through Vite proxy).
 Note: an existing Vite dev server (same project) already occupied port 5173; verification
 used it. Node≥25/jsdom localStorage shadowing fixed in vitest setup (documented).
+
+## Phase 1C checklist — ✅ COMPLETE (verified 2026-11-19)
+
+| # | Task | Acceptance criteria | Status |
+|---|---|---|---|
+| 1C.1 | Design direction | Restrained premium identity; no fake stats/feeds/dead buttons | ✅ |
+| 1C.2 | Main layout | Sidebar (6 destinations), topbar, content region, UserMenu (identity/settings/sign-out) | ✅ |
+| 1C.3 | Home | Welcome, product identity, real entry points, honest empty states, live status check | ✅ |
+| 1C.4 | Conversation components | Header/message list/composer/metadata/agent indicator/evidence placeholder; both modes; execution honestly disabled | ✅ |
+| 1C.5 | Agent directory | Exactly 4 blueprint components with responsibilities; all labelled planned | ✅ |
+| 1C.6 | Knowledge workspace | Real workspace list/create when signed in; honest unconfigured/signed-out/empty states; knowledge areas labelled upcoming | ✅ |
+| 1C.7 | Responsive | Verified at 1440/1024/768/390/360 across all 7 routes: no horizontal overflow; sidebar ≥1024, drawer below; drawer opens/closes (click + Escape) | ✅ |
+| 1C.8 | Accessibility | Lighthouse accessibility **100**, best-practices **100**; contrast fixed (muted tokens now ≥4.5:1 both themes); semantic HTML, focus rings, 44px targets, reduced-motion | ✅ |
+| 1C.9 | Real integration | Home status check live (200s); workspace CRUD wired to protected API; auth state reflected; no fabricated data | ✅ |
+
+Phase 1C verification: frontend **39 tests passing** (11 files), lint/prettier/tsc/build clean;
+browser checks: navigation works, theme persists across routes, drawer accessible,
+zero console errors. SEO robots.txt note is irrelevant for a private app (not fixed).
 
 ## Phase 1B checklist — ✅ CODE COMPLETE / ⚠️ DB VERIFICATION PENDING INFRASTRUCTURE
 
