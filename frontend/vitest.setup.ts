@@ -21,3 +21,21 @@ if (jsdomWindow && typeof globalThis.localStorage === "undefined") {
 afterEach(() => {
   cleanup();
 });
+
+// jsdom lacks matchMedia; provide a deterministic light-system stub for all
+// tests (individual tests may override it).
+if (typeof window !== "undefined" && typeof window.matchMedia !== "function") {
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      onchange: null,
+      dispatchEvent: () => false,
+    }),
+  });
+}

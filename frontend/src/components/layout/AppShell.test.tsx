@@ -6,6 +6,7 @@ import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
+import { AuthProvider } from "../../app/AuthProvider";
 import { AppShell } from "./AppShell";
 
 function renderShell() {
@@ -13,7 +14,11 @@ function renderShell() {
     [{ path: "/", element: <AppShell />, children: [{ index: true, element: <p>content</p> }] }],
     { initialEntries: ["/"] },
   );
-  return render(<RouterProvider router={router} />);
+  return render(
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>,
+  );
 }
 
 describe("AppShell", () => {

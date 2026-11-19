@@ -30,3 +30,41 @@ export interface ErrorEnvelope {
     details?: ErrorDetail[];
   };
 }
+
+// --- Phase 1B: identity and workspaces (mirror of contracts/workspace.py) ---
+
+export interface Profile {
+  id: string;
+  display_name: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface MeResponse {
+  user_id: string;
+  email: string | null;
+  profile: Profile | null;
+}
+
+export interface Workspace {
+  id: string;
+  owner_id: string;
+  name: string;
+  description: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WorkspaceList {
+  workspaces: Workspace[];
+}
+
+export interface WorkspaceCreate {
+  name: string;
+  description?: string;
+}
+
+export interface WorkspaceUpdate {
+  name?: string;
+  description?: string;
+}

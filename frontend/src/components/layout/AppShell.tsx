@@ -8,6 +8,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 
 import { NAV_ITEMS } from "../../app/navigation";
 import { Badge } from "../ui/Badge";
+import { UserMenu } from "./UserMenu";
 import styles from "./AppShell.module.css";
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
@@ -109,8 +110,7 @@ export function AppShell() {
             ☰
           </button>
           <span className={styles.topbarTitle}>{current?.label ?? "MNEMOS"}</span>
-          {/* User profile area is wired in Phase 1B/1C. */}
-          <span aria-hidden="true" />
+          <UserMenu />
         </header>
         <main className={styles.content} id="main-content">
           <Outlet />

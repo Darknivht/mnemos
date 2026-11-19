@@ -20,6 +20,16 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          supabase: ["@supabase/supabase-js"],
+          react: ["react", "react-dom", "react-router-dom"],
+        },
+      },
+    },
+  },
   test: {
     environment: "jsdom",
     // Node 26 defines an experimental localStorage global that shadows
