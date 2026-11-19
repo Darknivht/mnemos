@@ -10,6 +10,28 @@ product increment; the project does not use semantic-release automation.
 
 ## [Unreleased]
 
+### Added — Phase 1A: application infrastructure (2026-11-19)
+
+- Backend: versioned API surface `/api/v1` (ADR-007) with `/meta`; common error envelope
+  for all failures (domain errors, schema validation, HTTP, unexpected) with sanitized
+  messages; `X-Request-ID` correlation middleware; structured logging (JSON in production)
+  with request-id context; application lifespan logging; OpenAPI docs (dev only).
+- Backend: local Supabase URL support (`http://127.0.0.1|localhost`) for the CLI stack.
+- Frontend: routing (react-router 7), AppShell layout (persistent sidebar ≥1024px, mobile
+  drawer with Escape/overlay close, sticky topbar), PageHeader; ErrorBoundary;
+  ThemeProvider (light/dark/system, persisted); design tokens + global styles (ADR-008);
+  UI primitives (Button, Badge, Spinner, EmptyState, ErrorState); AsyncState convention.
+- Frontend: centralized typed ApiClient (envelope normalization, timeout, abort, bearer
+  support, configurable base); contracts mirror of backend Pydantic models; Home page
+  performs a real backend integration check (`/health` + `/api/v1/meta`).
+- Tests: backend 38 passing (was 25); frontend 25 passing (was 13). Live browser
+  verification of frontend↔backend communication through the dev proxy.
+
+### Fixed
+
+- Frontend test environment: Node ≥25 experimental `localStorage` global shadowed jsdom's
+  Storage in Vitest; setup now re-exposes jsdom storage deterministically.
+
 ### Added — Phase 0: engineering foundation (2026-11-19)
 
 - Git repository initialized on `main`; existing academic artifacts preserved untouched

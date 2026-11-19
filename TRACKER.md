@@ -3,9 +3,43 @@
 Persistent status record. Items are marked complete **only** when acceptance criteria are
 verified. Updated at every task boundary.
 
-- **Current phase:** 0 — Environment and Engineering Foundation — **COMPLETE**
-- **Current task:** Awaiting owner approval to begin Phase 1
+- **Current phase:** 1 — Application Foundation (subphases 1A / 1B / 1C)
+- **Current task:** Phase 1B — Supabase integration and database architecture
 - **Last updated:** 2026-11-19
+
+## Phase 1A checklist — ✅ COMPLETE (verified 2026-11-19)
+
+| # | Task | Acceptance criteria | Status |
+|---|---|---|---|
+| 1A.1 | Inspect existing stack | Phase 0 tooling preserved; no dependency replaced | ✅ |
+| 1A.2 | Frontend foundation | Routing, AppShell layout, ErrorBoundary, theme tokens, light/dark, UI primitives, loading/empty/error conventions | ✅ |
+| 1A.3 | Backend foundation | Lifespan, structured logging, typed errors, contracts/, versioned routers, layering preserved | ✅ |
+| 1A.4 | API contracts | Error envelope, X-Request-ID, /api/v1 (ADR-007), OpenAPI /docs dev-only, /health non-secret | ✅ |
+| 1A.5 | FE/BE integration | Centralized ApiClient (timeout/typed errors/configurable base); live browser check: /health + /api/v1/meta via proxy, HTTP 200, zero console errors | ✅ |
+| 1A.6 | Design system | Tokens (colour/type/spacing/radius/shadow/motion/breakpoints), themes, restrained identity (ADR-008) | ✅ |
+| 1A.7 | Developer experience | Both servers start; build/lint/types/tests pass; README updated | ✅ |
+
+Phase 1A verification: backend ruff/mypy/pytest **38 passed**; frontend eslint/prettier/
+tsc/vitest **25 passed** + production build; live integration verified in browser
+(network: GET /health 200, GET /api/v1/meta 200 through Vite proxy).
+Note: an existing Vite dev server (same project) already occupied port 5173; verification
+used it. Node≥25/jsdom localStorage shadowing fixed in vitest setup (documented).
+
+## Phase 1B checklist — ⏳ IN PROGRESS
+
+| # | Task | Status |
+|---|---|---|
+| 1B.1 | Supabase configuration inspection | ⏳ |
+| 1B.2 | Foundational schema migrations | ⏳ |
+| 1B.3 | Auth integration (backend verify + frontend session) | ⏳ |
+| 1B.4 | RLS policies + isolation tests | ⏳ |
+| 1B.5 | Storage foundation | ⏳ |
+| 1B.6 | Migration/seed documentation | ⏳ |
+| 1B.7 | Repository layer boundaries | ⏳ |
+
+**Environment constraints found:** no remote Supabase credentials (.env absent), Docker
+not installed (local CLI stack cannot start). Remote/local verification status will be
+reported separately per the directive.
 
 ## Phase 0 checklist
 

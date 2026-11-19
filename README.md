@@ -13,12 +13,14 @@ answer produce an explicit insufficient-evidence response — never an invented 
 
 ## Current development status
 
-**Phase 0 — engineering foundation. No product features are implemented.**
+**Phase 1 — application foundation (subphases 1A ✅ / 1B ⏳ / 1C ⏳). No knowledge-engine
+features are implemented.**
 
-The repository contains the development environment, quality tooling, CI, configuration
-validation, a backend health endpoint, a frontend status page, and the engineering
-documentation. Ingestion, retrieval, agents, chat, corrections and the product UI arrive in
-later phases (see [TRACKER.md](TRACKER.md) and the blueprint roadmap).
+Phase 0 established the engineering foundation. Phase 1A added the real application
+infrastructure: versioned API (`/api/v1`) with a common error envelope and request
+correlation, structured logging, typed domain errors, routing + app shell layout,
+design tokens with light/dark themes, a centralized typed API client, and a live
+frontend↔backend integration check. See [TRACKER.md](TRACKER.md).
 
 ## Technology stack
 
@@ -93,15 +95,24 @@ mnemos/
 ├── backend/               Python FastAPI application (uv project)
 │   ├── src/mnemos/        application package
 │   │   ├── config.py      validated environment configuration
-│   │   ├── main.py        app factory + /health (only endpoint in Phase 0)
-│   │   ├── api/           route modules (future)
+│   │   ├── main.py        app factory, lifecycle, /health
+│   │   ├── logging.py     structured logging + request-id context
+│   │   ├── errors.py      typed domain errors
+│   │   ├── middleware.py  request correlation + access logging
+│   │   ├── contracts/     shared Pydantic API contracts (source of truth)
+│   │   ├── api/           versioned routers (/api/v1) + error envelope
 │   │   ├── services/      business operations, transactions (future)
-│   │   ├── db/            repositories — the ONLY database access path (future)
+│   │   ├── db/            repositories — the ONLY database access path (1B)
 │   │   ├── integrations/  OpenRouter adapter (future, Phase 3)
 │   │   └── agents/        orchestrator + 3 specialists (future, Phase 3)
 │   └── tests/             unit/, api/ (+ integration/, contracts/ later)
 ├── frontend/              React + TypeScript application (Vite)
-│   └── src/               config validation, API client, Supabase factory, status page
+│   └── src/
+│       ├── app/           ThemeProvider, ErrorBoundary, navigation model
+│       ├── components/    layout/ (AppShell, PageHeader), ui/ primitives
+│       ├── pages/         route pages (Home status check; more in 1C)
+│       ├── lib/           ApiClient, contracts mirror, supabase factory
+│       └── styles/        design tokens + global styles
 ├── supabase/              CLI project: config.toml, migrations/, seed.sql
 ├── docs/                  SUPABASE.md, OPENROUTER.md, SECURITY.md, ENVIRONMENT.md, adr/
 ├── scripts/               setup / check / dev PowerShell scripts

@@ -166,8 +166,13 @@ flowchart TB
 | Free-tier pausing after inactivity | Documented in docs/SUPABASE.md; not a correctness issue |
 | New Python 3.15 on dev machine vs ecosystem | Pinned 3.12 via uv (ADR-003); reproducible |
 
-## 10. What Phase 0 actually contains
+## 10. Implementation status
 
-Confirmed implemented: configuration validation, `/health`, frontend status page, tooling,
-CI, migration scaffolding (empty), documentation. **Nothing else.** Any diagram element
-labelled "future"/"Phase n" does not exist yet.
+- **Phase 0 (complete):** configuration validation, `/health`, tooling, CI, migration
+  scaffolding, documentation.
+- **Phase 1A (complete):** versioned `/api/v1` surface with common error envelope and
+  `X-Request-ID` correlation (ADR-007), structured logging, typed domain errors, app
+  lifecycle, frontend routing + AppShell layout, design tokens and light/dark themes
+  (ADR-008), centralized typed ApiClient, live frontend↔backend integration check.
+- **Not implemented:** everything labelled "future"/"Phase n" above — auth flows,
+  workspaces data, ingestion, retrieval, agents, chat, corrections.
