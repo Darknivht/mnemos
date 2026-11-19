@@ -1,0 +1,109 @@
+[Normal] MARYAM ABACHA AMERICAN UNIVERSITY OF NIGERIA
+[Normal] KANO, NIGERIA
+[Normal] PROJECT PROPOSAL
+[Normal] DESIGN AND IMPLEMENTATION OF A PROVENANCE-AWARE MULTI-AGENT PERSONAL KNOWLEDGE MANAGEMENT AND MEMORY SYSTEM (MNEMOS)
+[Normal] BY
+[Normal] MUHAMMAD AUWAL MUHAMMAD
+[Normal] Software Engineering
+[Normal] A project proposal submitted to the School of Computing, Maryam Abacha American University of Nigeria, in partial fulfilment of the requirements for the final-year Software Engineering project.
+[Normal] November 2026
+[Heading 1] PROJECT PROPOSAL
+[Normal] Status: Draft for supervisor review. The proposed scope, methodology, model choices, and evaluation protocol are subject to supervisor feedback and feasibility testing.
+[Heading 1] 1.0 Introduction
+[Heading 2] 1.1 Background of the Study
+[Normal] Large language models can generate fluent responses from user prompts and retrieved documents, but a useful personal knowledge system must do more than produce plausible text. It should help a user retrieve information from their own materials, identify the evidence supporting an answer, recognize when stored information has changed, and avoid presenting unsupported claims as established facts. These requirements become more difficult when knowledge is collected over time, revised repeatedly, or contradicted by newer information.
+[Normal] Retrieval-augmented generation (RAG) combines information retrieval with text generation so that responses can be grounded in external or user-provided material. However, retrieval alone does not guarantee reliable source attribution, correct treatment of revisions, or robust handling of conflicting evidence. Multi-agent architectures offer one possible way to separate responsibilities such as retrieval, memory maintenance, coordination, and evidence checking. Their additional complexity must nevertheless be justified through implementation and evaluation rather than assumed to improve performance.
+[Normal] This project proposes MNEMOS, a provenance-aware personal knowledge management and memory system. It will allow users to place supported knowledge materials into a controlled workspace, retrieve relevant information, inspect source evidence, and manage changes to stored knowledge. A coordinating orchestrator will route tasks to a small set of specialist agents where appropriate. Model access will be implemented through OpenRouter, an API gateway that exposes multiple language models through a common interface. The system will be designed so that the selected model can be changed through configuration, subject to model compatibility, availability, performance, privacy, and cost.
+[Heading 2] 1.2 Statement of the Problem
+[Normal] Personal notes and documents often accumulate across files and applications, making it difficult to retrieve a dependable answer and trace it back to the exact source. AI assistants that use retrieved context may still produce claims that are weakly supported, overlook updated information, or fail to communicate uncertainty when sources conflict or provide insufficient evidence. A further challenge is that a system's internal memory may change over time without making the relationship between earlier and newer information clear to the user.
+[Normal] The problem addressed by this project is the design and evaluation of a personal knowledge system that combines retrieval and memory management with explicit provenance records and a coordinated multi-agent workflow, and that can be tested for answer correctness, evidence attribution, update handling, conflict handling, and insufficient-evidence behaviour.
+[Heading 2] 1.3 Aim of the Study
+[Normal] The aim of this project is to design, implement, and evaluate MNEMOS, a provenance-aware multi-agent personal knowledge management and memory system that supports evidence-linked retrieval and traceable handling of knowledge updates.
+[Heading 2] 1.4 Objectives of the Study
+[List Number] Review relevant literature on personal knowledge management, retrieval-augmented generation, multi-agent systems, source provenance, and evaluation of grounded AI responses.
+[List Number] Elicit and specify functional and non-functional requirements for a controlled personal knowledge workspace.
+[List Number] Design a provenance and revision model that records source identifiers, source locations, timestamps, information status, and relationships between revisions where applicable.
+[List Number] Implement a system that ingests supported user-provided materials, retrieves relevant evidence, and presents responses with links or references to supporting sources.
+[List Number] Implement a coordinating workflow and a limited set of specialist agents for retrieval, memory management, and evidence verification, subject to feasibility testing.
+[List Number] Integrate model inference through OpenRouter, allowing compatible models to be selected by configuration rather than hard-coding the application to one model.
+[List Number] Evaluate the system against a conventional RAG baseline using a documented test set and measures for answer correctness, evidence attribution, update handling, conflict handling, and insufficient-evidence behaviour.
+[Heading 2] 1.5 Research Questions
+[List Number] How can source provenance and revision information be represented to make retrieved knowledge traceable to user-provided materials?
+[List Number] To what extent does the proposed MNEMOS workflow support correct answers and evidence attribution compared with a conventional RAG baseline under comparable test conditions?
+[List Number] How does the system handle updated or superseded information, conflicting sources, and questions for which the available evidence is insufficient?
+[List Number] What are the practical trade-offs of the proposed system in terms of response latency, model usage cost, and implementation complexity?
+[Heading 2] 1.6 Significance of the Study
+[Normal] The project is expected to contribute a working prototype and an evaluation of design choices for provenance-aware personal knowledge management. For users, the system may make it easier to locate information and inspect the sources behind generated responses. For software engineering practice, the project will document an architecture for separating orchestration, retrieval, memory operations, and verification, together with a reproducible evaluation approach. The study will also provide empirical evidence about the benefits and limitations of the implemented approach; no improvement over a baseline is assumed in advance.
+[Heading 2] 1.7 Scope of the Study
+[Normal] The proposed scope is limited to a demonstrable prototype with the following capabilities:
+[List Bullet] A user-controlled workspace for supported text documents and notes.
+[List Bullet] Document processing, indexing, retrieval, and display of relevant source evidence.
+[List Bullet] A structured provenance and revision record for ingested knowledge.
+[List Bullet] A coordinating orchestrator with a limited number of specialist agents.
+[List Bullet] Model inference through OpenRouter using compatible, configurable models.
+[List Bullet] Handling and testing of updates, contradictory sources, and insufficient evidence.
+[List Bullet] A baseline comparison using the same or comparable knowledge corpus, queries, and evaluation conditions.
+[Normal] The initial scope excludes unrestricted autonomous internet browsing, guaranteed factual correctness, training a foundation model from scratch, support for every file type, and a claim of enterprise-grade security. Additional features will be considered only if they are necessary, feasible, and approved.
+[Heading 2] 1.8 Limitations and Assumptions
+[Normal] The system's performance will depend on the quality of user-provided sources, retrieval configuration, model behaviour, model availability, and API limits. OpenRouter model availability, pricing, rate limits, and data-handling terms can change; these will be checked during implementation and recorded for the evaluation. The prototype will not guarantee that model outputs are correct, and source citations will need to be evaluated for whether they genuinely support the associated claims. The final supported file types, model selection, hosting approach, and evaluation sample size will be determined through feasibility testing and supervisor feedback.
+[Heading 2] 1.9 Organisation of the Proposed Report
+[Normal] The final report will follow the applicable MAAUN project guide. Subject to that guide and supervisor direction, it is expected to present the project background, problem, aim and objectives, scope and significance; a review of fundamental concepts and related work; materials and methods; results and discussion; and conclusions, contributions, limitations, and recommendations. The final structure will be aligned with the institution's requirements rather than assumed from this proposal.
+[Heading 1] 2.0 Brief Review of Related Concepts
+[Heading 2] 2.1 Retrieval-Augmented Generation
+[Normal] Retrieval-augmented generation combines a retrieval component with a generative model so that answers can draw on external passages rather than relying exclusively on information encoded in model parameters. Lewis et al. (2020) introduced a widely cited RAG formulation for knowledge-intensive natural language tasks. For MNEMOS, retrieval is a foundational component, but the project will separately examine whether answers are correctly supported by the retrieved evidence and whether revisions are handled consistently.
+[Heading 2] 2.2 Multi-Agent Coordination
+[Normal] Multi-agent systems divide work among components or agents that can have distinct responsibilities and exchange information through a defined coordination mechanism. Frameworks such as AutoGen have explored conversations and collaboration between language-model-based agents (Wu et al., 2023). In MNEMOS, the use of agents will be restricted to responsibilities that can be specified and tested. The evaluation will not assume that multiple agents are inherently more accurate or efficient than a simpler pipeline.
+[Heading 2] 2.3 Provenance and Evidence Attribution
+[Normal] Provenance concerns where information originated and how it has been transformed or updated. In an AI knowledge workspace, recording source identifiers, document locations, timestamps, and revision relationships can support traceability and user inspection. The project will operationalize provenance through a defined data model and assess whether responses point to evidence that actually supports their claims, rather than measuring citation presence alone.
+[Heading 2] 2.4 OpenRouter as the Model Access Layer
+[Normal] OpenRouter is proposed as the model access layer rather than as the AI model itself. The application will send supported inference requests through OpenRouter to a selected compatible model. This arrangement can simplify model switching and allow controlled comparison across candidate models. It also introduces dependencies on network connectivity, API credentials, provider/model availability, usage limits, and changing prices. API keys will be kept in environment configuration or a secret-management mechanism and must not be exposed in source code or client-side bundles.
+[Heading 1] 3.0 Materials and Methods
+[Heading 2] 3.1 Research and Development Approach
+[Normal] The project will use an iterative software development approach supported by a literature review and empirical system evaluation. Requirements and evaluation cases will be defined before final implementation decisions. The system will be built in increments, with tests used to validate each major component and the report updated to reflect the implemented system.
+[Heading 2] 3.2 Proposed System Components
+[List Bullet] User interface: document submission, knowledge browsing, chat, evidence inspection, and correction workflows.
+[List Bullet] Application/backend layer: authentication or local access controls as appropriate, request validation, document processing, and orchestration.
+[List Bullet] Knowledge store: source records, document chunks, embeddings or search indexes, metadata, and revision relationships.
+[List Bullet] Retrieval agent: finds relevant passages and returns evidence with source identifiers and locations.
+[List Bullet] Memory management agent: records approved information changes and maintains revision status.
+[List Bullet] Verification agent: checks whether proposed claims are supported by available evidence and flags insufficient or conflicting evidence.
+[List Bullet] Orchestrator: routes tasks, manages agent outputs, and assembles the response.
+[List Bullet] OpenRouter adapter: centralizes model requests, configurable model identifiers, error handling, and usage logging.
+[Normal] These components are a proposed architecture. The final architecture may be simplified if testing shows that an agent adds complexity without measurable benefit. The project will not rely on an agent's self-reported confidence as proof of factual correctness.
+[Heading 2] 3.3 OpenRouter Integration and Model Selection
+[Normal] The application will integrate with OpenRouter through its documented API. Model identifiers will be configurable, allowing candidate models to be evaluated without redesigning the full application. A small set of candidate models will be selected after checking availability, context limits, structured-output support where required, tool-calling compatibility where required, pricing, rate limits, and task performance. The proposal does not commit to a specific model because availability and pricing can change and model suitability must be tested.
+[List Bullet] Store the OpenRouter API key in server-side environment variables; never hard-code it in the repository or expose it to the browser.
+[List Bullet] Record the model identifier, relevant generation settings, timestamp, and usage/cost information available from the API for reproducibility.
+[List Bullet] Handle timeouts, rate limits, provider errors, and unavailable models with explicit failure states.
+[List Bullet] Avoid sending unnecessary personal or sensitive content to external model providers; provide clear notice about external API processing and review the provider's current data-handling terms.
+[List Bullet] Use a consistent model/configuration for baseline and proposed-system comparisons where possible, or clearly document any unavoidable differences.
+[Heading 2] 3.4 Evaluation Plan
+[Normal] A documented test set will be created from a controlled collection of sample documents and questions. Cases will include directly answerable questions, questions requiring evidence from multiple passages, revised or superseded facts, conflicting source statements, and questions not answerable from the available corpus. The same corpus and query set will be used for MNEMOS and the baseline wherever feasible.
+[Normal] The precise dataset size, rubric, metrics, and acceptance criteria will be finalized before evaluation and reviewed with the supervisor. Results will be reported as observed, including failures and limitations. If human evaluators are used, the project will follow applicable university requirements for approval and participant handling.
+[Heading 2] 3.5 Proposed Software and Hardware Materials
+[Normal] The software stack will be selected after checking feasibility and compatibility. Expected categories include a web or desktop-capable user interface, a backend application, a relational database, a document/text processing pipeline, a retrieval index or vector store, a testing framework, version control, and OpenRouter API access. The implementation may use commonly available development tools and a personal computer suitable for software development. The system is not expected to train foundation models locally.
+[Normal] Specific programming languages, database technology, vector-search approach, hosting provider, and model identifiers will be recorded in the final report after selection and implementation. This avoids prematurely committing the project to technologies that have not yet been validated.
+[Heading 2] 3.6 Ethical, Privacy, and Security Considerations
+[Normal] The prototype will use test documents that are synthetic, public, or supplied with appropriate permission. User documents may be transmitted to an external model provider when inference is required, so the system will minimize unnecessary data transfer and clearly document this dependency. Secrets will be stored outside the source code, and basic access control, input validation, logging minimization, and error handling will be implemented as appropriate to the final deployment model. The project will not claim to provide comprehensive security certification.
+[Heading 1] 4.0 Expected Outcomes
+[List Bullet] A working prototype of MNEMOS for controlled personal knowledge ingestion, retrieval, evidence inspection, and revision-aware memory handling.
+[List Bullet] An implemented OpenRouter integration that supports configurable compatible language models.
+[List Bullet] A documented provenance model and a multi-agent or agent-inspired coordination workflow justified by the final design.
+[List Bullet] A reproducible evaluation comparing the implemented approach with a conventional RAG baseline where feasible.
+[List Bullet] An analysis of strengths, failures, trade-offs, limitations, and possible future improvements.
+[List Bullet] A complete final report structured according to the applicable MAAUN requirements.
+[Normal] These are expected deliverables, not claims of completed work. The final conclusions will depend on actual implementation and measured results.
+[Heading 1] 5.0 Proposed Work Plan
+[Normal] The schedule will be mapped to the department's actual submission and defense dates after they are confirmed. The phases may overlap where this does not compromise research quality.
+[Heading 1] 6.0 References
+[Normal] Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems, 33, 9459–9474.
+[Normal] Wu, Q., Bansal, G., Zhang, J., Wu, Y., Zhang, S., Zhu, E., ... Wang, C. (2023). AutoGen: Enabling next-gen LLM applications via multi-agent conversation. arXiv preprint arXiv:2308.08155.
+[Normal] Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2023). ReAct: Synergizing reasoning and acting in language models. International Conference on Learning Representations.
+[Normal] OpenRouter. (n.d.). API documentation. Retrieved November 4, 2026, from https://openrouter.ai/docs
+[Heading 1] Supervisor Review Points
+[Normal] The following points are presented for supervisor guidance before implementation is committed:
+[List Bullet] Approval of the provisional project title and research scope.
+[List Bullet] Confirmation of the required proposal/report structure and any department-specific proposal template.
+[List Bullet] Confirmation that the proposed evaluation approach is appropriate for the Software Engineering project.
+[List Bullet] Agreement on the minimum feasible set of agents and whether a conventional RAG baseline is suitable.
+[List Bullet] Approval of any planned human evaluation, if required.

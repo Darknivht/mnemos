@@ -1,0 +1,270 @@
+PAGES: 24
+=== PAGE 1 ===
+ACADEMIC RESEARCH REPORTING:
+A GUIDE TO A GOOD  AND ACCEPTABLE
+PROJECT REPORT/DISSERTATION/THESIS 
+WRITE-UP PART I:
+ 
+ELEMENTS & DESIGN LAYOUT
+Maryam Abacha American University of Nigeria
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 2 ===
+      PROJECT 
+REPORT/DISSERTATION/THESIS
+(PDT)
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 3 ===
+PROJECT REPORT / DISSERTATION / THESIS
+Every  report /dissertation/thesis  has  the following 
+two components:
+Many preliminary pages, numbered in
+Roman numerals (numbers).
+Five (or six) main chapters depending on the type 
+of research conducted.
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 4 ===
+PRELIMINARY PAGE (Cover Page)
+ü
+It has a MAAUN Logo at the top of the page. 
+ü
+Its content is in upper case. 
+ü It is not numbered. 
+ü The surname of author is underlined
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 5 ===
+PRELIMINARY PAGE (Declaration)
+Its content statement of research ownership confirmation is in
+lower case “standard”.
+It has the project title in lower case and enclosed in inverted commas, student’s name, signature, 
+and date.
+It bears Roman number (i) shown in the example given.
+
+=== PAGE 6 ===
+PRELIMINARY PAGE (Certification)
+It has the title of the research topic in upper case and 
+enclosed in inverted commas.
+Its  content  is  in  lower  case  “standard” 
+statement of authentication of student’s work by 
+supervisors, Chair of Dept., and Project Coordinator 
+by their names, signatures, and dates.
+Surname and title of the project are in upper case.
+Page  bears  Roman  number  ii  (sample,  next slide).
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 7 ===
+PRELIMINARY PAGE (Certification)
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 8 ===
+PRELIMINARY PAGE (Dedication)
+Its content is in lower case and depends on each project.
+It bears Roman number iii.
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 9 ===
+PRELIMINARY PAGE (Acknowledgement[s])
+ü
+Its content is in lower case and depends on 
+each project to choose the language of 
+acknowledgement(s) for those he/she wants 
+to express gratitude and appreciation to/for 
+their contributions.
+ü
+ It bears Roman number iv, (sample, next 
+slide). 
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 10 ===
+PRELIMINARY PAGE (Acknowledgement)
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 11 ===
+PRELIMINARY PAGE (Abstract)
+It is a page of single line spacing with a maximum of 300 (for report), 500 
+(for dissertation),  and 750 (for thesis) words and it bears Roman number 
+(v) and contains the following in its content:
+Clear statement of the project problem (project gap) to be resolved.
+Overview on strengths and weaknesses of the project conducted so far 
+and trend of research and significance of the research embarked on.
+Method(s)  used  by  past  researchers,  including  your  own  (different)  to 
+achieve set objectives and the overall aim of the research.
+Tool(s), model(s), technique(s), etc used and your own with reason(s).
+Performance metrics, as well as validation and evaluation methods used to 
+authenticate your findings and measure significant contribution(s) of results 
+obtained.
+Concluding clear statement on your empirical results based findings.
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 12 ===
+PRELIMINARY PAGE (Contents)
+These pages (numbered vi...) are direct reflection of what are 
+represented in the text as first, second, third, and fourth tiers 
+(levels) of headings  as follows:
+First level headings are in upper case and bolded (1.0, for 
+example, “CHAPTER ONE” and its Title “BACKGROUND OF 
+PROJECT”).
+Second level headings are in upper/title case and bolded (3.1, 
+for example, First Heading of Chapter 3).
+Third level headings are in sentence case and not bolded 
+(1.3.3, Third Level Sub-Sub-Heading of Chapter 1).
+Fourth level headings are italic sentence case and not bolded
+(2.7.3.5, Fourth Level Sub-Sub-Sub-Heading of Chapter 2).
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 13 ===
+PRELIMINARY PAGES (Figures, Tables, Appendices)
+These pages bear Roman numbers x, xi, xii, xiii … and 
+contain respective 
+labels (exactly as they are in the text) of these elements listed in the table of 
+contents, including their respective Arabic page numbers.
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 14 ===
+PRELIMINARY PAGES (Abbreviations, Definitions, 
+Glossaries, and Symbols)
+Page(s) bears Roman number xx … and:
+All these elements, used in the text, must be explained/defined 
+clearly.
+A term to be abbreviated must, on its first appearance,  be  spelt  
+out  completely  and followed  immediately  by  its  abbreviated 
+characters in parentheses.
+For  example,  I  enjoy  listening  to  the Russian Television (RT) 
+that is full of facts, but not ...
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 15 ===
+TEXT OF MAIN CHAPTERS
+      CHAPTER ONE
+     INTRODUCTION
+1. BACKGROUND OF PROJECT
+2. STATEMENT OF PROJECT
+3. SIGNIFICANCE OF PROJECT
+4. AIM AND OBJECTIVES
+5. SCOPE OF PROJECT
+6. ORGANIZATION OF THE PROJECT
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 16 ===
+TEXT OF MAIN CHAPTERS
+CHAPTER TWO
+LITERATURE REVIEW
+1.
+REVIEW OF FUNDAMENTAL CONCEPTS
+2.
+REVIEW OF RELEVANT SIMILAR WORK
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 17 ===
+TEXT OF MAIN CHAPTERS
+CHAPTER THREE
+MATERIALS AND METHODS
+1.
+MATERIALS (Hardware + Software)
+2.
+METHODS (Procedures or Approaches)
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 18 ===
+TEXT OF MAIN CHAPTERS
+          CHAPTER FOUR
+ RESULTS AND DISCUSSION
+or separate as follows:
+CHAPTER FOUR 
+RESULTS
+CHAPTER FIVE 
+DISCUSSION
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 19 ===
+TEXT OF MAIN CHAPTERS
+CHAPTER FIVE
+CONCLUSION AND RECOMMENDATION
+1.
+CONCLUSIONS
+2.
+SIGNIFICANT CONTRIBUTIONS
+3.
+LIMITATIONS (if there is any)
+4.
+RECOMMENDATIONS
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 20 ===
+REFERENCES
+This section provides a complete list of all the sources cited in the project report. 
+Every reference cited in the body of the work must appear in this section, and no 
+reference should be listed here if it is not cited in the main body.
+References must be formatted according to the APA 6th Edition style and arranged 
+alphabetically by the surname of the first author. Each entry should follow 
+consistent formatting with a hanging indent.
+Examples of APA 6th Edition References:
+Books:
+Laudon, K. C., & Laudon, J. P. (2025). Management information systems: Managing the 
+digital   firm (13th ed.). Pearson Education.
+Journal Articles:
+Ramesh, A., & Kannan, R. (2022). A comparative study of software development 
+models. International Journal of Computer Science and Information Security, 16(5), 
+23–29.
+Conference Papers:
+Okoro, E., & Bello, A. (2021). Enhancing student attendance using facial recognition 
+system. In Proceedings of the 2021 IEEE International Conference on Emerging 
+Technologies (pp. 55–60)
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 21 ===
+APPENDIX (or APPENDICES if more than one)
+The appendix contains supporting materials that are too detailed or lengthy to 
+include in the main body of the report but are essential to understand or verify 
+the project work. Each appendix should be clearly labeled (Appendix A, 
+Appendix B, etc.) and referenced appropriately in the main report where 
+relevant.
+Examples of What to Include in the Appendix:
+
+Appendix A – Program Code:
+Full source code or key segments of code developed for the project.
+
+Appendix B – System Interface Screenshots:
+Screenshots of various interfaces (e.g., login page, dashboard, reports) 
+developed during the project.
+
+Appendix C – Database Schema:
+Diagrams and structure of the database used, including table definitions.
+
+Appendix D – Sample Test Cases and Results:
+Detailed test case tables with expected and actual results.
+
+Appendix E – Survey Questionnaire or Interview Questions (if 
+applicable): Copies of questionnaires used to gather data.
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 22 ===
+Formatting Standards
+- Paper Size: A4
+- Font: Times New Roman
+- Font Size: 12 pt
+- Line Spacing: 1.5
+- Margins: Left 1.5", Right 1", Top/Bottom 1"
+- Text Alignment: Justified
+- Page Numbering: Bottom Centre
+- Binding: Dark Blue Hardcover
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 23 ===
+Academic Integrity
+Students must ensure originality in their reports. 
+Any act of plagiarism, fabrication, or academic 
+dishonesty will attract severe penalties as per 
+university regulations. Supervisors are required to 
+verify and approve submissions.
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
+=== PAGE 24 ===
+YOUR ATTENTION IS 
+APPRECIATED
+THANK YOU
+Engr. Umar Yahaya Adamu (Project Coordinator)
+
