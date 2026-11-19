@@ -77,8 +77,12 @@ class Settings(BaseSettings):
         value = value.strip().rstrip("/")
         if not value:
             return ""
-        if not value.startswith("https://"):
-            raise ValueError("SUPABASE_URL must be an https:// URL (or empty to disable)")
+        # Local Supabase CLI stack uses http://127.0.0.1:54321 (development only).
+        if not value.startswith(("https://", "http://127.0.0.1", "http://localhost")):
+            raise ValueError(
+                "SUPABASE_URL must be https:// (remote) or http://127.0.0.1|localhost "
+                "(local CLI stack), or empty to disable"
+            )
         # An explicitly provided URL must be a real-looking value, not a
         # placeholder from .env.example. Placeholders fail fast; the
         # anon-key placeholder is tolerated (reported as not_configured).

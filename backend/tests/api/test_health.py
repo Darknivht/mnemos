@@ -48,11 +48,15 @@ class TestHealth:
             response = client.get("/health")
         assert secret not in response.text
 
-    def test_no_product_routes_exist_in_phase_0(self) -> None:
+    def test_no_knowledge_engine_routes_exist(self) -> None:
+        """Phase 1 boundary: no ingestion/retrieval/agent/chat endpoints yet."""
         with make_client() as client:
-            app_routes = {r.path for r in client.app.routes}  # type: ignore[attr-defined]
-        product_prefixes = ("/chat", "/agents", "/documents", "/knowledge", "/auth")
-        assert not any(p.startswith(product_prefixes) for p in app_routes)
+            app_routes = {getattr(r, "path", "") for r in client.app.routes}  # type: ignore[attr-defined]
+        forbidden_prefixes = ("/chat", "/agents", "/documents", "/knowledge", "/retrieval")
+        assert not any(
+            p.startswith(forbidden_prefixes) or "/chat" in p or "/documents" in p
+            for p in app_routes
+        )
 
 
 class TestCors:

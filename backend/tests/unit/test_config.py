@@ -47,6 +47,10 @@ class TestValidation:
         with pytest.raises(ValidationError):
             make_settings(supabase_url="http://insecure.example.com")
 
+    def test_local_supabase_url_accepted(self) -> None:
+        s = make_settings(supabase_url="http://127.0.0.1:54321")
+        assert s.supabase_url == "http://127.0.0.1:54321"
+
     def test_invalid_log_level_rejected(self) -> None:
         with pytest.raises(ValidationError):
             make_settings(log_level="LOUD")
