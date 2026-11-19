@@ -9,6 +9,9 @@ dependencies = [
     "pydantic>=2.12,<3",
     "pydantic-settings>=2.16,<3",
     "httpx>=0.28,<0.29",
+    # Phase 1B (ADR-009): server-side Supabase access + JWT verification.
+    "supabase>=2.34,<3",
+    "pyjwt[crypto]>=2.10,<3",
 ]
 
 [dependency-groups]
@@ -54,7 +57,7 @@ warn_unreachable = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers -m 'not integration'"
 markers = [
-    "integration: tests requiring external services (Supabase); excluded from default CI",
+    "integration: tests requiring a real Supabase stack; run explicitly with -m integration",
 ]

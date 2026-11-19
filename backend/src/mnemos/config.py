@@ -58,6 +58,10 @@ class Settings(BaseSettings):
     supabase_url: str = ""
     supabase_anon_key: SecretStr = SecretStr("")
     supabase_service_key: SecretStr = SecretStr("")
+    # Legacy HS256 JWT secret (Dashboard -> Settings -> API -> JWT Secret).
+    # Current projects use asymmetric signing keys verified via JWKS instead;
+    # either is sufficient for token verification (ADR-009).
+    supabase_jwt_secret: SecretStr = SecretStr("")
 
     # --- OpenRouter (server-side only; never exposed to the browser) ---
     openrouter_api_key: SecretStr = SecretStr("")

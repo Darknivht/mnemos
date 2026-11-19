@@ -19,6 +19,7 @@ from mnemos.api.errors import register_exception_handlers
 from mnemos.api.router import api_router
 from mnemos.config import Settings, get_settings
 from mnemos.contracts.common import HealthResponse
+from mnemos.integrations.supabase.auth import TokenVerifier
 from mnemos.logging import get_logger, setup_logging
 from mnemos.middleware import RequestContextMiddleware
 
@@ -59,6 +60,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_exception_handlers(app)
 
     app.state.settings = resolved
+    app.state.token_verifier = TokenVerifier(resolved)
     app.include_router(api_router)
 
     @app.get("/health", response_model=HealthResponse, tags=["foundation"])
