@@ -1,0 +1,8 @@
+-- MNEMOS seed data.
+--
+-- Phase 0 policy: NO seed data. Production tables do not exist yet, and the
+-- evaluation corpus (synthetic/public/permissioned documents, NFR-009) is
+-- assembled in Phase 2 per the blueprint. Seeds added later must be:
+--   * idempotent (safe to re-run on `supabase db reset`),
+--   * synthetic or public — never real personal data,
+--   * reviewed like any migration.
