@@ -1,0 +1,38 @@
+# DECISIONS.md — Architecture Decision Record Index
+
+Every significant engineering decision is recorded here and detailed in `docs/adr/`.
+Statuses: `Accepted` (in force), `Proposed` (awaiting confirmation), `Superseded`.
+Decisions that diverge from the blueprint are flagged explicitly (blueprint §14.2 requires
+divergences to be recorded, not tolerated silently).
+
+| ID | Date | Decision | Status | Diverges from blueprint? |
+|---|---|---|---|---|
+| [ADR-001](docs/adr/ADR-001-supabase-managed-database.md) | 2026-11-19 | Supabase managed PostgreSQL as the database platform (Auth, Storage, RLS) | Accepted | Yes — replaces self-managed PostgreSQL proposal (TD-02/TD-15); information content unchanged |
+| [ADR-002](docs/adr/ADR-002-frontend-react-vite-typescript.md) | 2026-11-19 | React 19 + TypeScript 5.9 + Vite 7 SPA; Vitest 4 testing | Accepted | No — confirms TD-06 candidate |
+| [ADR-003](docs/adr/ADR-003-backend-python-fastapi.md) | 2026-11-19 | Python 3.12 (pinned via uv) + FastAPI + Pydantic v2 | Accepted | No — confirms TD-01 candidate; pins version |
+| [ADR-004](docs/adr/ADR-004-openrouter-adapter.md) | 2026-11-19 | Single OpenRouter adapter; config-driven model ids; no model preselected | Accepted | No — implements TD-05 (SPECIFIED) |
+| [ADR-005](docs/adr/ADR-005-repository-architecture.md) | 2026-11-19 | Monorepo: backend/ + frontend/ + supabase/ + docs/; layered backend; academic files preserved | Accepted | Refines TD-15 deployment view |
+| [ADR-006](docs/adr/ADR-006-vector-storage-pgvector.md) | 2026-11-19 | pgvector on Supabase for embeddings; local embedding model; availability gate before Phase 2 | Accepted (with verification gate) | No — confirms TD-02/TD-03 direction on managed platform |
+
+## Decisions deferred (tracked, not yet made)
+
+| Topic | Blueprint ref | Resolve by | Notes |
+|---|---|---|---|
+| Language model selection | TD-11 | Phase 3 (shortlist earlier) | Requires feasibility checks + user approval for any paid connectivity test |
+| Chunk size / overlap | TD-12 | measured, Phase 5 | Initial values proposed in Phase 1 |
+| Relevance floor | TD-13 | measured, Phase 5 | |
+| Passage limit | TD-14 | measured, Phase 5 | |
+| Embedding model choice | TD-03 | Phase 1 feasibility | CPU-only constraint (NFR-002); sentence-transformer family proposed |
+| API versioning scheme | — | first product endpoint (Phase 1) | Record as ADR then |
+| E2E test tool | TD-10 | Phase 4 | Playwright-class tool; record as ADR then |
+| Hosting/deployment target | TD-15 | Phase 5 | Local-first per NFR-008; Supabase is remote-managed regardless |
+
+## Decision procedure
+
+1. Identify the decision and the requirement/constraint it serves.
+2. Evaluate alternatives against: correctness, maintainability, reproducibility, cost,
+   CPU-only hardware, team size (one developer + AI agents), replaceability.
+3. Write the ADR (context, decision, alternatives, consequences, status).
+4. If it diverges from an authoritative document, flag the divergence and surface it to the
+   user; academic scope changes additionally require supervisor approval.
+5. Update this index and TRACKER.md.
