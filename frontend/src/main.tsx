@@ -6,8 +6,13 @@ import { AuthProvider } from "./app/AuthProvider";
 import { ErrorBoundary } from "./app/ErrorBoundary";
 import { ThemeProvider } from "./app/ThemeProvider";
 import { AppShell } from "./components/layout/AppShell";
+import AgentsPage from "./pages/AgentsPage";
+import ConversationsPage from "./pages/ConversationsPage";
 import HomePage from "./pages/HomePage";
+import SettingsPage from "./pages/SettingsPage";
 import SignInPage from "./pages/SignInPage";
+import SourcesPage from "./pages/SourcesPage";
+import WorkspacePage from "./pages/WorkspacePage";
 import "./styles/global.css";
 
 const router = createBrowserRouter([
@@ -17,6 +22,11 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: "signin", element: <SignInPage /> },
+      { path: "workspace", element: <WorkspacePage /> },
+      { path: "conversations", element: <ConversationsPage /> },
+      { path: "agents", element: <AgentsPage /> },
+      { path: "sources", element: <SourcesPage /> },
+      { path: "settings", element: <SettingsPage /> },
     ],
   },
 ]);

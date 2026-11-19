@@ -1,0 +1,10 @@
+.surface {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  overflow: hidden;
+  min-height: 420px;
+  max-height: 70dvh;
+}

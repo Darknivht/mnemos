@@ -1,11 +1,10 @@
 /**
- * Home page integration-check tests (Phase 1A): real client against a
- * mocked fetch; loading, ready and explicit error states.
+ * Home page tests (Phase 1C): real integration check + honest empty states.
  */
-import { render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { renderWithProviders } from "../test/utils";
 import HomePage from "./HomePage";
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -19,15 +18,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function renderHome() {
-  return render(
-    <MemoryRouter>
-      <HomePage />
-    </MemoryRouter>,
-  );
-}
-
-describe("HomePage system status", () => {
+describe("HomePage", () => {
   it("reports a reachable backend and versioned API", async () => {
     vi.stubGlobal(
       "fetch",
@@ -46,17 +37,18 @@ describe("HomePage system status", () => {
       }),
     );
 
-    renderHome();
+    renderWithProviders(<HomePage />);
     await waitFor(() => {
       expect(screen.getByText(/reachable — v0\.0\.0/)).toBeInTheDocument();
     });
     expect(screen.getByText(/v1 contract confirmed/)).toBeInTheDocument();
+    expect(screen.getByText("No conversations yet")).toBeInTheDocument();
   });
 
   it("shows an explicit error state with retry when the backend is down", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("connection refused")));
 
-    renderHome();
+    renderWithProviders(<HomePage />);
     await waitFor(() => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
     });
