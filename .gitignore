@@ -1,0 +1,68 @@
+# --- Secrets and environment (never commit) ---
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+credentials.json
+token.json
+*.pem
+*.key
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+.vite/
+
+# --- Supabase local development ---
+supabase/.branches/
+supabase/.temp/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# --- Scratch / intermediates ---
+.tmp/
+*.log
+
+# --- Pre-existing academic artifacts (not application source; kept on disk, untracked) ---
+# One-off document-building scripts and their outputs from the proposal/chapters work.
+# The authoritative documents (proposal.txt, chapters/*.md, MNEMOS/*.md, guide) ARE tracked.
+/*.py
+/*.zip
+/*.jpeg
+/*.docx
+/*.pdf
+/package.json
+/package-lock.json
+/assets/
+/images/
+/render/
+/render_bp/
+/MNEMOS/*.docx
+/QC_REPORT.md
+/COMPLIANCE_CHECKLIST.md
+/MNEMOS_Chapter_3_and_Blueprint_QC_Report.md
+/verified_refs.txt
+/_guide.txt
