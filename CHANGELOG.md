@@ -10,6 +10,22 @@ product increment; the project does not use semantic-release automation.
 
 ## [Unreleased]
 
+### Added — Phase 1B: Supabase integration and database architecture (2026-11-19)
+
+- Migrations (non-destructive, reviewed, NOT applied remotely): foundational schema
+  (profile/workspace/workspace_member/user_preference, triggers, deny-by-default RLS,
+  explicit grants) and private `documents` storage bucket (owner-scoped paths, 20 MiB,
+  PDF/DOCX/TXT/MD).
+- Backend: Supabase JWT verification (HS256 + JWKS, ADR-009); user-scoped and privileged
+  client factories; repository interfaces + Supabase implementations; WorkspaceService
+  with ownership enforcement; protected `/api/v1/me` and `/api/v1/workspaces` CRUD.
+- Frontend: AuthProvider (real supabase-js sessions), sign-in/sign-up page, UserMenu
+  (identity/settings/sign-out), typed WorkspaceApi; honest unconfigured states.
+- Tests: backend 58 passing (+20: token verification, auth boundary, ownership rules);
+  11 RLS/storage integration tests written — skipped with stated reasons (no Docker,
+  no remote credentials); frontend 27 passing (+2).
+- Dependencies: supabase-py 2.34, PyJWT[crypto] 2.15 (justified in ADR-009); lockfile updated.
+
 ### Added — Phase 1A: application infrastructure (2026-11-19)
 
 - Backend: versioned API surface `/api/v1` (ADR-007) with `/meta`; common error envelope

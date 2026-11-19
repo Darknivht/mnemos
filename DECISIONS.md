@@ -15,6 +15,7 @@ divergences to be recorded, not tolerated silently).
 | [ADR-006](docs/adr/ADR-006-vector-storage-pgvector.md) | 2026-11-19 | pgvector on Supabase for embeddings; local embedding model; availability gate before Phase 2 | Accepted (with verification gate) | No — confirms TD-02/TD-03 direction on managed platform |
 | [ADR-007](docs/adr/ADR-007-api-versioning-contracts.md) | 2026-11-19 | Path versioning `/api/v1`; common error envelope; X-Request-ID correlation; Pydantic↔TS contract mirrors | Accepted | No — resolves the Phase 0 deferred versioning decision |
 | [ADR-008](docs/adr/ADR-008-design-system-foundation.md) | 2026-11-19 | CSS Modules + design tokens; light/dark/system themes; documented breakpoint contract | Accepted | No — new foundation decision |
+| [ADR-009](docs/adr/ADR-009-supabase-access-auth.md) | 2026-11-19 | supabase-py PostgREST access with user JWT (RLS everywhere); PyJWT HS256/JWKS verification; repository interfaces; foundational schema only | Accepted | Refines ADR-001 implementation detail |
 
 ## Decisions deferred (tracked, not yet made)
 

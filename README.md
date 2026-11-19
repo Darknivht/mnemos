@@ -13,14 +13,15 @@ answer produce an explicit insufficient-evidence response — never an invented 
 
 ## Current development status
 
-**Phase 1 — application foundation (subphases 1A ✅ / 1B ⏳ / 1C ⏳). No knowledge-engine
-features are implemented.**
+**Phase 1 — application foundation (subphases 1A ✅ / 1B ✅ code, DB verification pending
+credentials / 1C ⏳). No knowledge-engine features are implemented.**
 
 Phase 0 established the engineering foundation. Phase 1A added the real application
-infrastructure: versioned API (`/api/v1`) with a common error envelope and request
-correlation, structured logging, typed domain errors, routing + app shell layout,
-design tokens with light/dark themes, a centralized typed API client, and a live
-frontend↔backend integration check. See [TRACKER.md](TRACKER.md).
+infrastructure (versioned API, error envelope, logging, routing, design system, typed
+client). Phase 1B added Supabase integration: foundational migrations with RLS, a private
+documents bucket, server-side JWT verification, repository/service layers, protected
+workspace APIs, and real frontend auth sessions. Database execution awaits a Supabase
+project or Docker (see [docs/SUPABASE.md](docs/SUPABASE.md) §8a). See [TRACKER.md](TRACKER.md).
 
 ## Technology stack
 

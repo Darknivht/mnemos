@@ -116,11 +116,16 @@ flowchart TB
 ## 5. Database integration
 
 - Platform: Supabase managed PostgreSQL 17 (local CLI matches remote major version).
-- Schema: blueprint §5 information content is SPECIFIED; exact DDL is designed in Phase 1.
+- **Phase 1B (implemented, not yet applied to any database):** foundational migrations
+  exist — `profile`, `workspace`, `workspace_member`, `user_preference` with triggers,
+  deny-by-default RLS and explicit grants; private `documents` storage bucket with
+  owner-scoped policies. Knowledge entities (blueprint §5) remain deferred.
+- Access architecture (ADR-009): backend uses supabase-py PostgREST with the user's
+  verified JWT, so RLS applies to backend queries too; repositories are the only data
+  path; services enforce ownership on top; privileged service-role client is exceptional.
+- Identity: Supabase access tokens verified server-side (PyJWT; HS256 secret or JWKS).
 - pgvector: extension availability must be verified on the project before Phase 2 (ADR-006).
 - Migrations: CLI-generated, version-controlled, append-only (`supabase/migrations/README.md`).
-- RLS: deny-by-default on every user-owned table; ownership via `workspace.owner_id` chain;
-  policies shipped in the same migration as the table (docs/SUPABASE.md §4).
 - Embeddings: local sentence-transformer-family model (PROPOSED, TD-03); model id/version/
   dimensions stored per vector; incomparable vectors never mixed in one search (FR-018).
 
@@ -174,5 +179,10 @@ flowchart TB
   `X-Request-ID` correlation (ADR-007), structured logging, typed domain errors, app
   lifecycle, frontend routing + AppShell layout, design tokens and light/dark themes
   (ADR-008), centralized typed ApiClient, live frontend↔backend integration check.
-- **Not implemented:** everything labelled "future"/"Phase n" above — auth flows,
-  workspaces data, ingestion, retrieval, agents, chat, corrections.
+- **Phase 1B (code complete; remote/local DB verification pending infrastructure):**
+  foundational migrations + RLS + private storage bucket; server-side JWT verification;
+  repository/service/route layer for identity + workspaces; frontend auth sessions,
+  sign-in page, user menu; 11 RLS/storage integration tests written (skip without a
+  Supabase stack — Docker/credentials unavailable on this machine).
+- **Not implemented:** everything labelled "future"/"Phase n" above — ingestion,
+  retrieval, agents, chat, corrections; workspace UI wiring arrives in 1C.

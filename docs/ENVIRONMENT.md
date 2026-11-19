@@ -28,6 +28,7 @@ All template values are placeholders; the backend treats placeholders as "not co
 | `SUPABASE_URL` | backend | for DB features (Phase 1+) | empty | `https://<ref>.supabase.co`. Empty ⇒ integration reported `not_configured`. Placeholder URLs are rejected at startup. |
 | `SUPABASE_ANON_KEY` | backend | for DB features | placeholder | Public anon/publishable key. Safe with RLS. |
 | `SUPABASE_SERVICE_KEY` | backend | only for privileged ops | placeholder | **Server-only secret; bypasses RLS.** Never frontend, never logged. |
+| `SUPABASE_JWT_SECRET` | backend | for HS256 token verification | placeholder | Legacy project JWT secret (server-only). Current projects verify via JWKS; either suffices (ADR-009). |
 | `VITE_SUPABASE_URL` | frontend | for auth/data UI (Phase 1+) | placeholder | Same project URL (public). |
 | `VITE_SUPABASE_ANON_KEY` | frontend | for auth/data UI | placeholder | Same anon key (public by design). |
 | `VITE_API_BASE_PATH` | frontend | no | `/api` | Backend base path; dev server proxies it to `127.0.0.1:8000`. |

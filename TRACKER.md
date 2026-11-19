@@ -3,8 +3,8 @@
 Persistent status record. Items are marked complete **only** when acceptance criteria are
 verified. Updated at every task boundary.
 
-- **Current phase:** 1 — Application Foundation (subphases 1A / 1B / 1C)
-- **Current task:** Phase 1B — Supabase integration and database architecture
+- **Current phase:** 1 — Application Foundation (subphases 1A ✅ / 1B ✅code / 1C ⏳)
+- **Current task:** Phase 1C — application shell and responsive UX
 - **Last updated:** 2026-11-19
 
 ## Phase 1A checklist — ✅ COMPLETE (verified 2026-11-19)
@@ -25,21 +25,28 @@ tsc/vitest **25 passed** + production build; live integration verified in browse
 Note: an existing Vite dev server (same project) already occupied port 5173; verification
 used it. Node≥25/jsdom localStorage shadowing fixed in vitest setup (documented).
 
-## Phase 1B checklist — ⏳ IN PROGRESS
+## Phase 1B checklist — ✅ CODE COMPLETE / ⚠️ DB VERIFICATION PENDING INFRASTRUCTURE
 
 | # | Task | Status |
 |---|---|---|
-| 1B.1 | Supabase configuration inspection | ⏳ |
-| 1B.2 | Foundational schema migrations | ⏳ |
-| 1B.3 | Auth integration (backend verify + frontend session) | ⏳ |
-| 1B.4 | RLS policies + isolation tests | ⏳ |
-| 1B.5 | Storage foundation | ⏳ |
-| 1B.6 | Migration/seed documentation | ⏳ |
-| 1B.7 | Repository layer boundaries | ⏳ |
+| 1B.1 | Supabase configuration inspection | ✅ CLI present; no remote project; no .env; Docker absent — documented |
+| 1B.2 | Foundational schema migrations | ✅ written + reviewed (non-destructive); ⚠️ not executed (no stack available) |
+| 1B.3 | Auth integration (backend verify + frontend session) | ✅ JWT verification (HS256/JWKS), protected routes, AuthProvider, sign-in, UserMenu |
+| 1B.4 | RLS policies + isolation tests | ✅ policies in migrations; 11 integration tests written; ⚠️ execution pending stack |
+| 1B.5 | Storage foundation | ✅ private bucket migration + policies + docs; ⚠️ execution pending stack |
+| 1B.6 | Migration/seed documentation | ✅ README conventions, rollback notes, seed policy, run instructions |
+| 1B.7 | Repository layer boundaries | ✅ interfaces → Supabase impls → services → routes; agents never touch DB |
 
-**Environment constraints found:** no remote Supabase credentials (.env absent), Docker
-not installed (local CLI stack cannot start). Remote/local verification status will be
-reported separately per the directive.
+**Verification split (per directive):**
+- Local/offline: backend 58 tests passing (incl. 20 new auth/ownership tests); frontend
+  27 passing; ruff/mypy/eslint/tsc/build clean.
+- Remote connectivity: **NOT tested — no credentials provided.**
+- Local Supabase stack: **NOT started — Docker not installed.**
+- Integration suite: 11 tests SKIP with stated reasons; run instructions in docs/SUPABASE.md §8a.
+
+**Owner actions to complete 1B verification:** create Supabase project (or install Docker
+Desktop), fill `.env` + `frontend/.env.local`, apply migrations (`supabase db push` after
+review, or `supabase db reset` locally), run `uv run pytest -m integration`.
 
 ## Phase 0 checklist
 

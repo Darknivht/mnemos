@@ -106,13 +106,56 @@ RLS review checklist (per migration):
 See [ENVIRONMENT.md](ENVIRONMENT.md). Summary: `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
 `SUPABASE_SERVICE_KEY` (server), `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (browser).
 
-## 8. Owner manual steps (before Phase 1)
+## 8. Owner manual steps (before remote verification)
 
 1. Create a Supabase project (region close to Nigeria/Europe for latency; record choice).
-2. Copy URL + anon key into `.env` and `frontend/.env.local`; service key into `.env` only.
+2. Copy URL + anon key into `.env` and `frontend/.env.local`; service key and JWT secret
+   into `.env` only.
 3. Install Docker Desktop if local-stack development is wanted.
 4. `supabase link --project-ref <ref>` (after review of this document).
 5. Verify pgvector availability (ADR-006 gate) — recorded in TRACKER.md.
+
+## 8a. Phase 1B implementation status (2026-11-19)
+
+**Implemented (code + migrations, verified offline):**
+- Migrations: `20261119223427_foundational_schema.sql` (profile, workspace,
+  workspace_member, user_preference; triggers; RLS deny-by-default; explicit
+  grants) and `20261119223429_storage_documents_bucket.sql` (private `documents`
+  bucket, owner-scoped path policies, 20 MiB, PDF/DOCX/TXT/MD only).
+  Both non-destructive; rollback notes included; **not applied to any remote**.
+- Backend: `integrations/supabase/` (JWT verification HS256+JWKS, user-scoped and
+  privileged client factories), repository interfaces + Supabase implementations,
+  `WorkspaceService` (ownership enforcement), `/api/v1/me` + `/api/v1/workspaces`
+  CRUD, all protected by verified Bearer tokens (ADR-009).
+- Frontend: `AuthProvider` (real supabase-js sessions), sign-in/sign-up page,
+  `UserMenu` (identity/settings/sign-out), `WorkspaceApi` typed client.
+- Tests: 20 new unit/API tests passing; **11 integration tests written** covering
+  the required isolation scenarios (owner access, cross-user denial, anonymous
+  denial, forged-owner rejection, membership guards, storage privacy).
+
+**NOT verified (infrastructure unavailable on this machine):**
+- Remote connectivity: no Supabase project credentials provided.
+- Local stack: Docker is not installed, so `supabase start` cannot run.
+- Therefore migrations have not been executed anywhere yet, and the integration
+  suite SKIPS with stated reasons (never fake-passes).
+
+**To run the integration suite (owner):**
+```powershell
+# Option A — local stack (requires Docker Desktop):
+supabase start
+supabase db reset          # applies migrations + seed locally
+supabase status            # copy API URL, anon key, service_role key
+$env:MNEMOS_TEST_SUPABASE="1"
+$env:SUPABASE_URL="http://127.0.0.1:54321"
+$env:SUPABASE_ANON_KEY="<local anon key>"
+$env:SUPABASE_SERVICE_KEY="<local service_role key>"
+cd backend; uv run pytest -m integration
+
+# Option B — remote TEST project (never production):
+supabase link --project-ref <ref>
+supabase db push           # review migrations first; non-destructive
+# set the same env vars with the remote URL/keys, then run pytest -m integration
+```
 
 ## 9. Known platform considerations
 
