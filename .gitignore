@@ -54,6 +54,7 @@ desktop.ini
 /*.jpeg
 /*.docx
 /*.pdf
+!/MAAUN_UNDERGRADUATE_PROJECT_GUIDE.pdf
 /package.json
 /package-lock.json
 /assets/
