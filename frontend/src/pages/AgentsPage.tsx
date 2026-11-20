@@ -1,9 +1,13 @@
 /**
- * Agent directory (Phase 1C): the four blueprint components, honestly
- * labelled as planned capabilities. No agent is operational in Phase 1.
+ * Agent directory (Phase 4B): the four blueprint components with their
+ * contracts. Backend implementations exist; live operation requires
+ * Supabase + model configuration, which the badge states honestly.
  */
+import { Link } from "react-router-dom";
+
 import { PageHeader } from "../components/layout/PageHeader";
 import { Badge } from "../components/ui/Badge";
+import { Button } from "../components/ui/Button";
 import { AGENTS } from "../features/agents/agentDirectory";
 import styles from "./AgentsPage.module.css";
 
@@ -12,7 +16,7 @@ export default function AgentsPage() {
     <>
       <PageHeader
         title="Agents"
-        description="MNEMOS uses exactly four components: one orchestrator and three specialists. These are their defined responsibilities from the implementation blueprint — none is operational yet."
+        description="MNEMOS uses exactly four components: one orchestrator and three specialists. Their responsibilities are defined by the implementation blueprint; talk to them in Conversations (orchestrated or direct mode)."
       />
       <div className={styles.grid}>
         {AGENTS.map((agent) => (
@@ -22,14 +26,26 @@ export default function AgentsPage() {
                 <h2 className={styles.name}>{agent.name}</h2>
                 <span className={styles.role}>{agent.role}</span>
               </div>
-              <Badge tone="warning">planned · {agent.plannedPhase}</Badge>
+              <Badge tone={agent.implemented ? "success" : "warning"}>
+                {agent.implemented ? "implemented" : "planned"} · {agent.plannedPhase}
+              </Badge>
             </div>
             <p className={styles.responsibility}>{agent.responsibility}</p>
             <span className={styles.interface}>{agent.interfaceSummary}</span>
             <p className={styles.failure}>On failure: {agent.failureBehaviour}</p>
+            <Link to="/conversations">
+              <Button variant="secondary">
+                {agent.id === "orchestrator" ? "Open orchestrator" : "Talk directly"}
+              </Button>
+            </Link>
           </article>
         ))}
       </div>
+      <p className={styles.failure} style={{ marginTop: "1rem" }}>
+        Live answers require a connected Supabase project and a configured OpenRouter model
+        (docs/SUPABASE.md, docs/OPENROUTER.md). Without them the interface reports the configuration
+        state instead of generating answers.
+      </p>
     </>
   );
 }

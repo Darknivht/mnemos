@@ -4,16 +4,26 @@
   gap: var(--space-4);
 }
 
-.modePicker {
+.controls {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  align-items: center;
+}
+
+.select {
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
 }
 
 .modeOption {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
   min-height: var(--touch-target);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
@@ -30,8 +40,77 @@
   color: var(--color-accent);
 }
 
-.modeDescription {
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.historyItem {
+  text-align: left;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  margin: 0;
+  min-height: var(--touch-target);
+}
+
+.historyItemActive {
+  border-color: var(--color-accent);
+  background: var(--color-accent-subtle);
+}
+
+.historyMeta {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.userMessage {
+  align-self: flex-end;
+  max-width: 76ch;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+}
+
+.composer {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-end;
+}
+
+.composerInput {
+  flex: 1;
+  min-height: var(--touch-target);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  resize: none;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .twoCol {
+    grid-template-columns: 280px 1fr;
+  }
 }
