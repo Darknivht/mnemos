@@ -1,7 +1,6 @@
 /**
  * Navigation model — single source of truth for destinations.
- * `implemented: false` areas render honest "coming in a later phase"
- * placeholders; they are never presented as working features.
+ * Authenticated app lives under /app; the public landing page is /.
  */
 export interface NavItem {
   path: string;
@@ -11,15 +10,25 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { path: "/", label: "Home", implemented: true, plannedPhase: "1C" },
+  { path: "/app", label: "Home", implemented: true, plannedPhase: "1C" },
   {
-    path: "/workspace",
+    path: "/app/workspace",
     label: "Knowledge Workspace",
     implemented: true,
     plannedPhase: "1C (shell)",
   },
-  { path: "/conversations", label: "Conversations", implemented: true, plannedPhase: "1C (shell)" },
-  { path: "/agents", label: "Agents", implemented: true, plannedPhase: "1C (directory)" },
-  { path: "/sources", label: "Sources & Evidence", implemented: true, plannedPhase: "1C (shell)" },
-  { path: "/settings", label: "Settings", implemented: true, plannedPhase: "1C" },
+  {
+    path: "/app/conversations",
+    label: "Conversations",
+    implemented: true,
+    plannedPhase: "1C (shell)",
+  },
+  { path: "/app/agents", label: "Agents", implemented: true, plannedPhase: "1C (directory)" },
+  {
+    path: "/app/sources",
+    label: "Sources & Evidence",
+    implemented: true,
+    plannedPhase: "1C (shell)",
+  },
+  { path: "/app/settings", label: "Settings", implemented: true, plannedPhase: "1C" },
 ];

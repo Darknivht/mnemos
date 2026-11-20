@@ -9,6 +9,7 @@ import { AppShell } from "./components/layout/AppShell";
 import AgentsPage from "./pages/AgentsPage";
 import ConversationsPage from "./pages/ConversationsPage";
 import HomePage from "./pages/HomePage";
+import LandingPage from "./pages/LandingPage";
 import SettingsPage from "./pages/SettingsPage";
 import SignInPage from "./pages/SignInPage";
 import SourcesPage from "./pages/SourcesPage";
@@ -16,12 +17,13 @@ import WorkspacePage from "./pages/WorkspacePage";
 import "./styles/global.css";
 
 const router = createBrowserRouter([
+  { path: "/", element: <LandingPage /> },
+  { path: "/signin", element: <SignInPage /> },
   {
-    path: "/",
+    path: "/app",
     element: <AppShell />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: "signin", element: <SignInPage /> },
       { path: "workspace", element: <WorkspacePage /> },
       { path: "conversations", element: <ConversationsPage /> },
       { path: "agents", element: <AgentsPage /> },

@@ -22,6 +22,25 @@ afterEach(() => {
   cleanup();
 });
 
+// jsdom lacks IntersectionObserver (used by motion's whileInView); stub it.
+if (typeof window !== "undefined" && typeof window.IntersectionObserver === "undefined") {
+  class MockIntersectionObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+    root = null;
+    rootMargin = "";
+    thresholds = [];
+  }
+  Object.defineProperty(window, "IntersectionObserver", {
+    writable: true,
+    value: MockIntersectionObserver,
+  });
+}
+
 // jsdom lacks matchMedia; provide a deterministic light-system stub for all
 // tests (individual tests may override it).
 if (typeof window !== "undefined" && typeof window.matchMedia !== "function") {

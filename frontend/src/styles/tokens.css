@@ -1,24 +1,28 @@
 /**
- * MNEMOS design tokens (Phase 1A foundation, ADR-008).
+ * MNEMOS design tokens — premium dark-first identity (Redesign ADR-014).
  *
- * Sophisticated productivity software: restrained palette, strong
- * typography, balanced spacing. Light and dark themes via [data-theme].
- * No gradients, no glassmorphism, no decorative motion.
+ * Personality: intelligence, memory, precision. Deep charcoal surfaces,
+ * a restrained luminous teal accent ("mnemos green"), delicate borders,
+ * layered depth. Light theme is complementary, not an afterthought.
+ * Every token has a purpose; no decorative excess.
  */
 
 :root {
-  /* Palette — light */
-  --color-bg: #f7f7f5;
+  /* Palette — light (complementary) */
+  --color-bg: #f6f6f4;
+  --color-bg-deep: #efefec;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f0efec;
-  --color-border: #e2e1dc;
-  --color-border-strong: #c9c8c2;
-  --color-text: #1c1b18;
-  --color-text-secondary: #5c5a54;
-  --color-text-muted: #6b6960;
-  --color-accent: #2f5d50;
-  --color-accent-hover: #274e43;
-  --color-accent-subtle: #e4ede9;
+  --color-surface-subtle: #f1f1ee;
+  --color-surface-raised: #ffffff;
+  --color-border: #e4e3de;
+  --color-border-strong: #cfcec7;
+  --color-text: #191917;
+  --color-text-secondary: #55534c;
+  --color-text-muted: #6d6b62;
+  --color-accent: #1f6f5c;
+  --color-accent-hover: #185a4b;
+  --color-accent-subtle: #e2efe9;
+  --color-accent-glow: rgb(31 111 92 / 0.14);
   --color-on-accent: #ffffff;
   --color-danger: #a33a2e;
   --color-danger-subtle: #f7e8e5;
@@ -26,10 +30,16 @@
   --color-warning-subtle: #f5ecd9;
   --color-success: #2f6b3a;
   --color-success-subtle: #e4efe5;
-  --color-focus: #2f5d50;
+  --color-focus: #1f6f5c;
+  --color-node-document: #1f6f5c;
+  --color-node-note: #7a5ea8;
+  --color-node-evidence: #b0812f;
+  --color-node-agent: #3d6fa8;
+  --color-node-answer: #2f8f7a;
 
   /* Typography */
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -37,11 +47,17 @@
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
-  --leading-tight: 1.25;
-  --leading-normal: 1.55;
+  --text-3xl: 2.25rem;
+  --text-hero: clamp(2.5rem, 6vw, 4.5rem);
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.08em;
 
   /* Spacing (4px base) */
   --space-1: 0.25rem;
@@ -52,60 +68,73 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
 
   /* Radius, borders, shadows */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
   --radius-full: 999px;
   --border-width: 1px;
-  --shadow-sm: 0 1px 2px rgb(28 27 24 / 0.06);
-  --shadow-md: 0 4px 12px rgb(28 27 24 / 0.08);
-  --shadow-lg: 0 12px 32px rgb(28 27 24 / 0.12);
+  --shadow-sm: 0 1px 2px rgb(25 25 23 / 0.05);
+  --shadow-md: 0 6px 20px rgb(25 25 23 / 0.08);
+  --shadow-lg: 0 18px 50px rgb(25 25 23 / 0.14);
+  --shadow-glow: 0 0 40px var(--color-accent-glow);
 
-  /* Motion — purposeful only */
-  --motion-fast: 120ms;
-  --motion-base: 200ms;
+  /* Motion */
+  --motion-fast: 140ms;
+  --motion-base: 240ms;
+  --motion-slow: 480ms;
   --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-spring: cubic-bezier(0.34, 1.4, 0.44, 1);
 
   /* Layout */
-  --sidebar-width: 264px;
-  --content-max: 1120px;
-  --header-height: 56px;
+  --sidebar-width: 272px;
+  --sidebar-collapsed: 72px;
+  --content-max: 1180px;
+  --landing-max: 1240px;
+  --header-height: 60px;
   --touch-target: 44px;
 }
 
 [data-theme="dark"] {
-  --color-bg: #141412;
-  --color-surface: #1d1d1a;
-  --color-surface-subtle: #262622;
-  --color-border: #33332e;
-  --color-border-strong: #4a4a43;
-  --color-text: #ecebe6;
-  --color-text-secondary: #b3b1a8;
-  --color-text-muted: #97958c;
-  --color-accent: #7fb5a4;
-  --color-accent-hover: #93c4b5;
-  --color-accent-subtle: #24322d;
-  --color-on-accent: #10201b;
+  --color-bg: #0c0d0c;
+  --color-bg-deep: #080908;
+  --color-surface: #141615;
+  --color-surface-subtle: #1a1d1b;
+  --color-surface-raised: #1e2220;
+  --color-border: #262a27;
+  --color-border-strong: #3a403c;
+  --color-text: #edece7;
+  --color-text-secondary: #b4b2a9;
+  --color-text-muted: #93918a;
+  --color-accent: #6fd3b4;
+  --color-accent-hover: #8ce3c8;
+  --color-accent-subtle: #173229;
+  --color-accent-glow: rgb(111 211 180 / 0.16);
+  --color-on-accent: #08201a;
   --color-danger: #e08578;
   --color-danger-subtle: #3a2522;
   --color-warning: #d9b25f;
   --color-warning-subtle: #362e1c;
   --color-success: #8cc79a;
   --color-success-subtle: #22301f;
-  --color-focus: #7fb5a4;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
-  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
+  --color-focus: #6fd3b4;
+  --color-node-document: #6fd3b4;
+  --color-node-note: #b39ddb;
+  --color-node-evidence: #e0c084;
+  --color-node-agent: #8fb8e8;
+  --color-node-answer: #7fe0c8;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-md: 0 8px 26px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 24px 70px rgb(0 0 0 / 0.65);
+  --shadow-glow: 0 0 60px var(--color-accent-glow);
 }
 
 /*
- * Breakpoints (documented convention; CSS custom properties cannot be used
- * in media queries, so these values are the contract):
- *   --bp-mobile: 480px   (small phones 360–479)
- *   --bp-tablet: 768px   (portrait tablets / large phones 480–767 are mobile layout)
- *   --bp-laptop: 1024px  (small laptops / landscape tablets)
- *   --bp-desktop: 1440px (full desktop)
+ * Breakpoints (contract; CSS vars cannot be used in media queries):
+ *   480px small phones · 768px tablets · 1024px laptops · 1440px desktop
  * Mobile-first: base styles are mobile; min-width queries enhance.
  */
