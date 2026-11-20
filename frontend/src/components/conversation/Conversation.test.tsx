@@ -71,7 +71,7 @@ describe("MessageComposer", () => {
     render(<MessageComposer onSend={() => {}} executionAvailable={false} />);
     expect(screen.getByRole("textbox")).toBeDisabled();
     expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
-    expect(screen.getByRole("note")).toHaveTextContent(/Phase 3/);
+    expect(screen.getByRole("note")).toHaveTextContent(/not configured/);
   });
 
   it("sends trimmed text when execution is available", async () => {

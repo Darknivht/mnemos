@@ -15,6 +15,7 @@ import { EmptyState } from "../components/ui/EmptyState";
 import { ErrorState } from "../components/ui/ErrorState";
 import { Spinner } from "../components/ui/Spinner";
 import { config, isSupabaseConfigured } from "../config";
+import { Onboarding } from "../features/onboarding/Onboarding";
 import { ApiClient } from "../lib/api";
 import { loading, toErrorState, type AsyncState } from "../lib/asyncState";
 import { ChatApi } from "../lib/chatApi";
@@ -125,6 +126,8 @@ export default function HomePage() {
           answer. Revisions are tracked; conflicts are surfaced; nothing is invented.
         </p>
       </Reveal>
+
+      {authStatus === "signed_in" && <Onboarding />}
 
       <div className={styles.grid}>
         <Reveal delay={0.05}>

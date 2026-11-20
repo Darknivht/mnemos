@@ -40,6 +40,17 @@ export interface RequestOptions {
 
 const DEFAULT_TIMEOUT_MS = 15_000;
 
+/**
+ * Session-expiry hook (gap G14): registered by AuthProvider so any API 401
+ * on an authenticated call can surface a graceful re-sign-in state instead
+ * of a raw error. Never fires for unauthenticated probes.
+ */
+let unauthorizedHandler: (() => void) | null = null;
+
+export function setUnauthorizedHandler(handler: (() => void) | null): void {
+  unauthorizedHandler = handler;
+}
+
 function isErrorEnvelope(value: unknown): value is ErrorEnvelope {
   if (typeof value !== "object" || value === null) return false;
   const error = (value as Record<string, unknown>).error;
@@ -109,6 +120,9 @@ export class ApiClient {
     }
 
     if (!response.ok) {
+      if (response.status === 401 && authToken && unauthorizedHandler) {
+        unauthorizedHandler();
+      }
       if (isErrorEnvelope(payload)) {
         const e = payload.error;
         throw new ApiError(

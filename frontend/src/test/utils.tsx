@@ -9,12 +9,15 @@ import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router-d
 
 import { AuthProvider } from "../app/AuthProvider";
 import { ThemeProvider } from "../app/ThemeProvider";
+import { ToastProvider } from "../components/ui/Toast";
 
 export function renderWithProviders(ui: ReactElement, { route = "/" } = {}) {
   return render(
     <ThemeProvider>
       <AuthProvider>
-        <MemoryRouter initialEntries={[route]}>{ui}</MemoryRouter>
+        <ToastProvider>
+          <MemoryRouter initialEntries={[route]}>{ui}</MemoryRouter>
+        </ToastProvider>
       </AuthProvider>
     </ThemeProvider>,
   );
@@ -26,7 +29,9 @@ export function renderRoutes(routes: Parameters<typeof createMemoryRouter>[0], i
   return render(
     <ThemeProvider>
       <AuthProvider>
-        <RouterProvider router={router} />
+        <ToastProvider>
+          <RouterProvider router={router} />
+        </ToastProvider>
       </AuthProvider>
     </ThemeProvider>,
   );

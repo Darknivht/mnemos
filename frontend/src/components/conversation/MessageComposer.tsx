@@ -1,9 +1,9 @@
 /**
- * Message composer (Phase 1C).
+ * Message composer (Stage 4 cleanup, gap G13).
  *
- * `executionAvailable` gates sending: until conversation execution exists
- * (Phase 3), the composer is visibly disabled with an honest explanation.
- * The component itself is fully functional for when execution arrives.
+ * `executionAvailable` gates sending when the backend/model is genuinely
+ * unavailable; the caller supplies an honest, current reason. The stale
+ * "arrives in Phase 3" default was removed — execution IS implemented.
  */
 import { useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
@@ -21,7 +21,7 @@ interface MessageComposerProps {
 export function MessageComposer({
   onSend,
   executionAvailable,
-  disabledReason = "Conversation execution arrives in Phase 3. No model responses are generated yet.",
+  disabledReason = "Sending is unavailable: the model provider is not configured.",
   placeholder = "Ask about your knowledge…",
 }: MessageComposerProps) {
   const [text, setText] = useState("");

@@ -25,6 +25,12 @@ export const NAV_ITEMS: NavItem[] = [
   },
   { path: "/app/agents", label: "Agents", implemented: true, plannedPhase: "1C (directory)" },
   {
+    path: "/app/memory",
+    label: "Memory & Revisions",
+    implemented: true,
+    plannedPhase: "Stage 4",
+  },
+  {
     path: "/app/sources",
     label: "Sources & Evidence",
     implemented: true,

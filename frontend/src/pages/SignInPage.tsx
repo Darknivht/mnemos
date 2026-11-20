@@ -14,8 +14,8 @@ import { ErrorState } from "../components/ui/ErrorState";
 import styles from "./SignInPage.module.css";
 
 export default function SignInPage() {
-  const { status, signIn, signUp } = useAuth();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const { status, signIn, signUp, resetPassword } = useAuth();
+  const [mode, setMode] = useState<"signin" | "signup" | "reset">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -35,6 +35,10 @@ export default function SignInPage() {
     try {
       if (mode === "signin") {
         await signIn(email, password);
+      } else if (mode === "reset") {
+        await resetPassword(email);
+        setNotice("If that email has an account, a password reset link has been sent.");
+        setMode("signin");
       } else {
         await signUp(email, password, displayName);
         setNotice(
@@ -74,7 +78,13 @@ export default function SignInPage() {
           <Link to="/" className={styles.backLink}>
             ← Back to home
           </Link>
-          <h1 className={styles.formTitle}>{mode === "signin" ? "Sign in" : "Create account"}</h1>
+          <h1 className={styles.formTitle}>
+            {mode === "signin"
+              ? "Sign in"
+              : mode === "signup"
+                ? "Create account"
+                : "Reset password"}
+          </h1>
           <p className={styles.formSub}>
             MNEMOS uses Supabase authentication. Your knowledge stays scoped to your account.
           </p>
@@ -122,23 +132,31 @@ export default function SignInPage() {
                   autoComplete="email"
                 />
               </div>
-              <div className={styles.field}>
-                <label className={styles.label} htmlFor="password">
-                  Password
-                </label>
-                <input
-                  id="password"
-                  className={styles.input}
-                  type="password"
-                  required
-                  minLength={8}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                />
-              </div>
+              {mode !== "reset" && (
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor="password">
+                    Password
+                  </label>
+                  <input
+                    id="password"
+                    className={styles.input}
+                    type="password"
+                    required
+                    minLength={8}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete={mode === "signin" ? "current-password" : "new-password"}
+                  />
+                </div>
+              )}
               <Button type="submit" disabled={busy}>
-                {busy ? "Working…" : mode === "signin" ? "Sign in" : "Create account"}
+                {busy
+                  ? "Working…"
+                  : mode === "signin"
+                    ? "Sign in"
+                    : mode === "signup"
+                      ? "Create account"
+                      : "Send reset link"}
               </Button>
               <button
                 type="button"
@@ -153,6 +171,19 @@ export default function SignInPage() {
                   ? "Need an account? Create one"
                   : "Already have an account? Sign in"}
               </button>
+              {mode === "signin" && (
+                <button
+                  type="button"
+                  className={styles.switch}
+                  onClick={() => {
+                    setMode("reset");
+                    setError(null);
+                    setNotice(null);
+                  }}
+                >
+                  Forgot your password?
+                </button>
+              )}
             </form>
           )}
         </div>

@@ -49,6 +49,21 @@ export default function SettingsPage() {
           </div>
         </section>
 
+        <section aria-labelledby="privacy-heading">
+          <h2 id="privacy-heading">Data & privacy</h2>
+          <div className={styles.row} style={{ flexDirection: "column", alignItems: "flex-start" }}>
+            <span className={styles.rowLabel}>How your data is processed</span>
+            <p className={styles.rowHint}>
+              Your documents and notes are stored in your private Supabase workspace (row-level
+              security). Embeddings are computed locally on the server. When you ask a question,
+              only the retrieved passages needed for that request are sent to the model provider via
+              OpenRouter — your full corpus is never transmitted. Corrections create new versions;
+              previous records are preserved. You can delete sources (and their stored originals)
+              from the workspace at any time.
+            </p>
+          </div>
+        </section>
+
         <section aria-labelledby="account-heading">
           <h2 id="account-heading">Account</h2>
           <div className={styles.row}>

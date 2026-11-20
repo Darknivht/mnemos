@@ -19,6 +19,7 @@ import { ErrorState } from "../components/ui/ErrorState";
 import { Spinner } from "../components/ui/Spinner";
 import { config } from "../config";
 import { KnowledgePanel } from "../features/knowledge/KnowledgePanel";
+import { RetrievalInspector } from "../features/knowledge/RetrievalInspector";
 import { ApiClient } from "../lib/api";
 import { loading, toErrorState, type AsyncState } from "../lib/asyncState";
 import type { Workspace } from "../lib/contracts";
@@ -33,6 +34,7 @@ export default function WorkspacePage() {
   const [name, setName] = useState("");
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
+  const [selectedWorkspace, setSelectedWorkspace] = useState("");
 
   const token = session?.access_token ?? null;
 
@@ -41,7 +43,10 @@ export default function WorkspacePage() {
     const api = new WorkspaceApi(client, token);
     api
       .list()
-      .then((result) => setState({ kind: "ready", data: result.workspaces }))
+      .then((result) => {
+        setState({ kind: "ready", data: result.workspaces });
+        setSelectedWorkspace((current) => current || result.workspaces[0]?.id || "");
+      })
       .catch((err: unknown) => setState(toErrorState(err)));
   }, [token]);
 
@@ -152,6 +157,13 @@ export default function WorkspacePage() {
           <h2 id="knowledge-heading">Documents & notes</h2>
           <KnowledgePanel />
         </section>
+
+        {status === "signed_in" && token && selectedWorkspace && (
+          <section aria-labelledby="retrieval-heading">
+            <h2 id="retrieval-heading">Search your knowledge</h2>
+            <RetrievalInspector workspaceId={selectedWorkspace} token={token} />
+          </section>
+        )}
       </div>
     </>
   );

@@ -6,10 +6,12 @@ import { AuthProvider } from "./app/AuthProvider";
 import { ErrorBoundary } from "./app/ErrorBoundary";
 import { ThemeProvider } from "./app/ThemeProvider";
 import { AppShell } from "./components/layout/AppShell";
+import { ToastProvider } from "./components/ui/Toast";
 import AgentsPage from "./pages/AgentsPage";
 import ConversationsPage from "./pages/ConversationsPage";
 import HomePage from "./pages/HomePage";
 import LandingPage from "./pages/LandingPage";
+import MemoryPage from "./pages/MemoryPage";
 import SettingsPage from "./pages/SettingsPage";
 import SignInPage from "./pages/SignInPage";
 import SourcesPage from "./pages/SourcesPage";
@@ -28,6 +30,7 @@ const router = createBrowserRouter([
       { path: "conversations", element: <ConversationsPage /> },
       { path: "agents", element: <AgentsPage /> },
       { path: "sources", element: <SourcesPage /> },
+      { path: "memory", element: <MemoryPage /> },
       { path: "settings", element: <SettingsPage /> },
     ],
   },
@@ -43,7 +46,9 @@ createRoot(rootElement).render(
     <ErrorBoundary>
       <ThemeProvider>
         <AuthProvider>
-          <RouterProvider router={router} />
+          <ToastProvider>
+            <RouterProvider router={router} />
+          </ToastProvider>
         </AuthProvider>
       </ThemeProvider>
     </ErrorBoundary>

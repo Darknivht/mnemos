@@ -6,6 +6,7 @@
 import {
   Archive,
   BookOpen,
+  GitBranch,
   Home,
   Menu,
   MessagesSquare,
@@ -27,6 +28,7 @@ const NAV_ICONS: Record<string, typeof Home> = {
   "/app/workspace": BookOpen,
   "/app/conversations": MessagesSquare,
   "/app/agents": Archive,
+  "/app/memory": GitBranch,
   "/app/sources": Archive,
   "/app/settings": Settings,
 };

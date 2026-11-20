@@ -9,6 +9,7 @@ import type { FormEvent } from "react";
 
 import { useAuth } from "../app/auth";
 import { AnswerPanel } from "../components/conversation/AnswerPanel";
+import { ExecutionTrace } from "../components/conversation/ExecutionTrace";
 import { PageHeader } from "../components/layout/PageHeader";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
@@ -41,6 +42,7 @@ export default function ConversationsPage() {
   const [conversations, setConversations] = useState<ConversationRecord[]>([]);
   const [active, setActive] = useState<ConversationDetail | null>(null);
   const [latestAnswer, setLatestAnswer] = useState<GroundedAnswer | null>(null);
+  const [lastInteractionId, setLastInteractionId] = useState<string | null>(null);
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -127,6 +129,7 @@ export default function ConversationsPage() {
         baseline,
       });
       setLatestAnswer(result.answer);
+      setLastInteractionId(result.interaction_id);
       setQuestion("");
       loadConversations();
       // Reload the active conversation to show the persisted exchange.
@@ -260,6 +263,9 @@ export default function ConversationsPage() {
             {asking && <Spinner label="Retrieving, generating and verifying…" />}
             {latestAnswer && !asking && (
               <AnswerPanel answer={latestAnswer} onCorrect={handleCorrect} />
+            )}
+            {lastInteractionId && token && !asking && (
+              <ExecutionTrace interactionId={lastInteractionId} token={token} />
             )}
             {!latestAnswer && !asking && (
               <EmptyState
