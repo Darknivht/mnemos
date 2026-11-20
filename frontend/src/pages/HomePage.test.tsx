@@ -42,7 +42,7 @@ describe("HomePage", () => {
       expect(screen.getByText(/reachable — v0\.0\.0/)).toBeInTheDocument();
     });
     expect(screen.getByText(/v1 contract confirmed/)).toBeInTheDocument();
-    expect(screen.getByText("No conversations yet")).toBeInTheDocument();
+    expect(screen.getByText("Sign in to begin")).toBeInTheDocument();
   });
 
   it("shows an explicit error state with retry when the backend is down", async () => {

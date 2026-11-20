@@ -81,7 +81,7 @@ export function UserMenu() {
         <div className={styles.dropdown} role="menu">
           <span className={styles.identity}>{session.user.email}</span>
           <Link
-            to="/settings"
+            to="/app/settings"
             className={styles.item}
             role="menuitem"
             onClick={() => setOpen(false)}

@@ -33,7 +33,7 @@ export default function AgentsPage() {
             <p className={styles.responsibility}>{agent.responsibility}</p>
             <span className={styles.interface}>{agent.interfaceSummary}</span>
             <p className={styles.failure}>On failure: {agent.failureBehaviour}</p>
-            <Link to="/conversations">
+            <Link to="/app/conversations">
               <Button variant="secondary">
                 {agent.id === "orchestrator" ? "Open orchestrator" : "Talk directly"}
               </Button>
