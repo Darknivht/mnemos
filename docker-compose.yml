@@ -1,0 +1,33 @@
+# MNEMOS local/staging composition. Production secrets come from the
+# environment (never committed). Supabase is managed externally — this file
+# runs only the backend + frontend; point them at your Supabase project.
+services:
+  backend:
+    build: ./backend
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: INFO
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY}
+      SUPABASE_SERVICE_KEY: ${SUPABASE_SERVICE_KEY}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_MODEL_DEFAULT: ${OPENROUTER_MODEL_DEFAULT}
+      EXPENSIVE_RATE_LIMIT_PER_MINUTE: ${EXPENSIVE_RATE_LIMIT_PER_MINUTE:-20}
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_SUPABASE_URL: ${SUPABASE_URL}
+        VITE_SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY}
+        VITE_API_BASE_PATH: ""
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

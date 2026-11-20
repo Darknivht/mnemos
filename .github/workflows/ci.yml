@@ -39,6 +39,41 @@ jobs:
       - name: Pytest
         run: uv run pytest
 
+  secret-scan:
+    name: Secret scan (no credentials in repo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan for committed secrets
+        run: |
+          # Fail on real-looking provider keys or private keys in tracked files.
+          # .env.example placeholders are allowed (explicitly labelled).
+          if git grep -nE 'sk-or-v1-[A-Za-z0-9]{20,}|eyJhbGciOiJIUzI1NiJ9\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----' -- . ':(exclude)*.lock' ':(exclude).env.example' ':(exclude)frontend/.env.example'; then
+            echo "::error::Potential secret detected in tracked files"; exit 1
+          fi
+          echo "No committed secrets detected."
+
+  migration-check:
+    name: Migration validation (non-destructive)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate migration files
+        run: |
+          # Migrations must be append-only SQL files with timestamp prefixes.
+          # Destructive statements require explicit review — flag them here.
+          set -e
+          for f in supabase/migrations/*.sql; do
+            case "$(basename "$f")" in
+              [0-9]*_*.sql) ;;
+              *) echo "::error::Bad migration name: $f"; exit 1;;
+            esac
+            if grep -niE '^\s*(drop table|drop schema|truncate|delete from)\b' "$f"; then
+              echo "::warning::Destructive statement in $f — requires manual approval before deploy"
+            fi
+          done
+          echo "Migration naming validated. Destructive statements flagged for review."
+
   frontend:
     name: Frontend (lint, types, tests, build)
     runs-on: ubuntu-latest
