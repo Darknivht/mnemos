@@ -51,7 +51,8 @@ def _require_env() -> Settings:
 def _git_rev() -> str:
     try:
         output = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], text=True  # noqa: S607 - git from PATH
+            ["git", "rev-parse", "HEAD"],  # noqa: S607 - git resolved from PATH
+            text=True,
         )
         return output.strip()
     except Exception:
