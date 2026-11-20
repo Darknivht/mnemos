@@ -11,8 +11,6 @@ describe("WorkspacePage", () => {
   it("states honestly that Supabase is not connected", () => {
     renderWithProviders(<WorkspacePage />);
     expect(screen.getByText("Supabase not connected")).toBeInTheDocument();
-    expect(
-      screen.getByText(/Documents, notes and search are not implemented yet/),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Sign in to manage knowledge")).toBeInTheDocument();
   });
 });

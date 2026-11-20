@@ -18,6 +18,7 @@ import { EmptyState } from "../components/ui/EmptyState";
 import { ErrorState } from "../components/ui/ErrorState";
 import { Spinner } from "../components/ui/Spinner";
 import { config } from "../config";
+import { KnowledgePanel } from "../features/knowledge/KnowledgePanel";
 import { ApiClient } from "../lib/api";
 import { loading, toErrorState, type AsyncState } from "../lib/asyncState";
 import type { Workspace } from "../lib/contracts";
@@ -148,11 +149,8 @@ export default function WorkspacePage() {
         </section>
 
         <section aria-labelledby="knowledge-heading">
-          <h2 id="knowledge-heading">Knowledge (coming in later phases)</h2>
-          <EmptyState
-            title="Documents, notes and search are not implemented yet"
-            description="This area will hold your sources, extracted knowledge, search, source details and revision history. Nothing is indexed or retrievable yet — no demo content is shown."
-          />
+          <h2 id="knowledge-heading">Documents & notes</h2>
+          <KnowledgePanel />
         </section>
       </div>
     </>
