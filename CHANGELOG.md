@@ -10,6 +10,26 @@ product increment; the project does not use semantic-release automation.
 
 ## [Unreleased]
 
+### Added — Software completion Stages 0–6 (2026-11-20)
+
+- Stage 0: COMPLETION_AUDIT reconciled the ACTUAL tree (194 backend / 51 frontend
+  tests, 3 migrations, 18 paths) against the prompt's stale reported baseline;
+  genuine gaps G1–G18 identified.
+- Stage 1: execution-trace, memory-listing and usage read APIs; /ready endpoint;
+  sliding-window rate limiting on /ask + /upload (typed 429 + Retry-After).
+- Stage 2: offline retrieval evaluation with REAL local embeddings + production
+  RRF — actual results (recall@5 1.0, MRR 1.0, nDCG 0.987); live eval blocked.
+- Stage 3/4: Memory workspace page, retrieval inspector, ExecutionTrace panel,
+  onboarding, accessible toasts, password recovery, graceful 401 handling,
+  privacy disclosure; removed stale disabled-composer messaging.
+- Stage 5: backend/frontend Dockerfiles, nginx SPA proxy, docker-compose, CI
+  secret-scan + migration gates; THREAT_MODEL + 6 operational runbooks.
+- Stage 6: API_DOCUMENTATION (generated), REQUIREMENTS_TRACEABILITY, TESTING,
+  KNOWN_ISSUES, PHASE_STATUS, FINAL_SOFTWARE_COMPLETION_REPORT.
+- Tests: backend 206 passed (+12), frontend 53 passed (+2); ruff/mypy/eslint/tsc
+  clean; builds pass. Live Supabase/OpenRouter/deployment remain BLOCKED on
+  credentials (documented, prepared, never fabricated).
+
 ### Added — Premium product redesign (2026-11-20, ADR-014)
 
 - Public landing page at `/`: hero with lazy-loaded Babylon.js knowledge

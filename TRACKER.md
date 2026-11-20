@@ -3,9 +3,25 @@
 Persistent status record. Items are marked complete **only** when acceptance criteria are
 verified. Updated at every task boundary.
 
-- **Current phase:** Premium product redesign — ✅ COMPLETE (offline + browser verified)
-- **Current task:** Redesign delivered; awaiting owner review
+- **Current phase:** Software completion Stages 0–6 — ✅ offline-verified; live verification BLOCKED on credentials
+- **Current task:** Awaiting Supabase/OpenRouter credentials for live verification + deployment
 - **Last updated:** 2026-11-20
+
+## Software completion (Stages 0–6) — see PHASE_STATUS.md
+
+| Stage | Status |
+|---|---|
+| 0 reconciliation | VERIFIED (COMPLETION_AUDIT.md) |
+| 1 backend gaps (traces/memory/usage/ready/rate-limit) | TESTED (206 backend) |
+| 2 evaluation (offline) | TESTED offline / BLOCKED live |
+| 3 frontend integration | TESTED (53 frontend) |
+| 4 product UX | TESTED |
+| 5 security/deploy/ops config | IMPLEMENTED / BLOCKED live deploy |
+| 7-style audit/release/handover | VERIFIED offline (reports + docs) |
+
+Blockers (exact actions in FINAL_SOFTWARE_COMPLETION_REPORT.md §9): Supabase
+credentials, OpenRouter key+model, hosting. Integration tests + evaluation
+runner are ready and skip/refuse honestly without them.
 
 ## Redesign checklist — ✅ COMPLETE
 
