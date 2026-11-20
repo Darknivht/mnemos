@@ -3,9 +3,22 @@
 Persistent status record. Items are marked complete **only** when acceptance criteria are
 verified. Updated at every task boundary.
 
-- **Current phase:** 1 — Application Foundation — **1A ✅ / 1B ✅ code (DB verification pending credentials) / 1C ✅**
-- **Current task:** Phase 1 complete; awaiting owner approval for the next milestone
-- **Last updated:** 2026-11-19
+- **Current phase:** 2–4 milestone — Phase 2 ✅ code (DB verification pending) / Phase 3 ⏳ / Phase 4 ⏳
+- **Current task:** Phase 3A — hybrid retrieval and evidence ranking
+- **Last updated:** 2026-11-20
+
+## Phase 2 checklist — ✅ CODE COMPLETE / ⚠️ DB EXECUTION PENDING INFRASTRUCTURE
+
+| Subphase | Status | Verification |
+|---|---|---|
+| 2A schema + provenance | ✅ migration written/reviewed; docs complete | ⚠️ not applied (no creds/Docker); constraint logic unit-tested |
+| 2B ingestion pipeline | ✅ upload/notes/extraction/status/lifecycle + API + UI | 16 service tests + 10 extraction tests pass (real PDF/DOCX fixtures); 8 integration tests written, skip |
+| 2C chunking + embeddings | ✅ deterministic chunker, local 384-d embedder verified | 12 chunking tests + 4 real-model slow tests pass; vector storage pending stack |
+
+Phase 2 integration audit: offline suite 100 passed + 4 slow passed; ruff/mypy clean;
+frontend 39 passed, build clean. **Remote/local DB execution remains unverified**
+(same blocker as 1B: no Supabase credentials, no Docker). Run instructions:
+docs/SUPABASE.md §8a.
 
 ## Phase 1A checklist — ✅ COMPLETE (verified 2026-11-19)
 

@@ -16,6 +16,9 @@ divergences to be recorded, not tolerated silently).
 | [ADR-007](docs/adr/ADR-007-api-versioning-contracts.md) | 2026-11-19 | Path versioning `/api/v1`; common error envelope; X-Request-ID correlation; Pydantic↔TS contract mirrors | Accepted | No — resolves the Phase 0 deferred versioning decision |
 | [ADR-008](docs/adr/ADR-008-design-system-foundation.md) | 2026-11-19 | CSS Modules + design tokens; light/dark/system themes; documented breakpoint contract | Accepted | No — new foundation decision |
 | [ADR-009](docs/adr/ADR-009-supabase-access-auth.md) | 2026-11-19 | supabase-py PostgREST access with user JWT (RLS everywhere); PyJWT HS256/JWKS verification; repository interfaces; foundational schema only | Accepted | Refines ADR-001 implementation detail |
+| [ADR-010](docs/adr/ADR-010-knowledge-schema.md) | 2026-11-20 | Full knowledge/trace/conversation schema in one reviewed migration; pgvector 384-d; invoker retrieval functions | Accepted (deployment pending) | Implements blueprint §5 on Supabase |
+| [ADR-011](docs/adr/ADR-011-local-embeddings.md) | 2026-11-20 | Local all-MiniLM-L6-v2 embeddings (384-d, verified); OpenRouter not used for embeddings | Accepted | Confirms TD-03; documents gateway incompatibility |
+| [ADR-012](docs/adr/ADR-012-chunking-strategy.md) | 2026-11-20 | Paragraph-window-v1 chunking: 1200 chars / 200 overlap, exact offsets, deterministic | Accepted (values tunable in 4C) | Implements TD-12 initial values |
 
 ## Decisions deferred (tracked, not yet made)
 

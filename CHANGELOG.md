@@ -10,6 +10,31 @@ product increment; the project does not use semantic-release automation.
 
 ## [Unreleased]
 
+### Added — Phase 2: knowledge infrastructure and ingestion (2026-11-20)
+
+- **2A** Knowledge schema migration: source/document_version/chunk/embedding,
+  revision_link, conflict, conversation/message, interaction/step; enums,
+  requirement-carrying constraints, membership RLS (owner-only writes, no
+  version/chunk deletes), GIN tsvector + HNSW cosine indexes, SECURITY INVOKER
+  retrieval functions (`match_chunks`, `lexical_chunks`). Docs:
+  DATABASE_SCHEMA.md, PROVENANCE_MODEL.md, DATA_DICTIONARY.md (ADR-010).
+- **2B** Ingestion pipeline: sniffed MIME validation, filename sanitization,
+  20 MiB limit, sha256 idempotency, private storage of originals, extraction
+  (text/markdown/PDF-with-pages/DOCX), notes as sources, explicit processing
+  statuses, owner-gated deletion with cascade + storage cleanup. API:
+  upload/notes/list/detail/delete. Frontend: KnowledgePanel (real upload,
+  note form, status badges, details, delete).
+- **2C** Deterministic paragraph-window chunking with exact offsets (ADR-012);
+  local embedding adapter (all-MiniLM-L6-v2, 384-d verified on this machine,
+  ADR-011) with dimension validation and test-only HashEmbedder; embedding
+  upsert (retry-safe); model identity recorded per vector.
+- Tests: backend 100 passing (+42: extraction incl. real generated PDF/DOCX
+  fixtures, chunking invariants, ingestion lifecycle fakes) + 4 slow real-model
+  tests passing + 8 new knowledge integration tests (skip without stack;
+  19 integration total). Frontend 39 passing.
+- Dependencies: pypdf 6, python-docx 1.2, sentence-transformers 5 (torch CPU),
+  python-multipart — justified in ADR-011/012 and ingestion docs.
+
 ### Added — Phase 1C: responsive application shell (2026-11-19)
 
 - Full shell: sidebar navigation (Home, Knowledge Workspace, Conversations, Agents,
