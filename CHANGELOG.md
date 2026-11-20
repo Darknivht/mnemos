@@ -10,6 +10,26 @@ product increment; the project does not use semantic-release automation.
 
 ## [Unreleased]
 
+### Added — Premium product redesign (2026-11-20, ADR-014)
+
+- Public landing page at `/`: hero with lazy-loaded Babylon.js knowledge
+  network (cursor parallax, glow, reduced-motion SVG fallback), interactive
+  labelled pipeline demonstration, varied feature sections, agent showcase,
+  evidence + memory sections, CTA and footer.
+- Authenticated app relocated to `/app/*`; all backend contracts preserved.
+- Dark-first design identity: new token system, original brand mark,
+  complementary light theme; refined collapsible sidebar shell with icons,
+  blurred topbar, mobile drawer.
+- Dashboard loads real sources/conversations/conflicts with premium empty
+  states; split-panel sign-in experience.
+- Motion system (motion library): scroll reveals, cursor spotlight, tilt,
+  micro-interactions — all reduced-motion aware, pointer-safe.
+- Dependencies added: motion, lucide-react, @babylonjs/core (deep imports,
+  tree-shaken; hero scene lazy-loaded only).
+- Tests: frontend 51 passing (+5 landing); backend 194 unchanged. Responsive
+  verified 1440/1024/768/390/360; Lighthouse best-practices 100; live WebGL
+  hero confirmed in browser.
+
 ### Added — Phases 3 & 4: retrieval, generation, verification, memory, orchestration, evaluation (2026-11-20)
 
 - **3A** Hybrid retrieval: RRF fusion over pgvector cosine + PostgreSQL FTS

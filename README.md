@@ -13,10 +13,15 @@ answer produce an explicit insufficient-evidence response — never an invented 
 
 ## Current development status
 
-**Phases 2–4 implemented (code complete, offline-verified). No live Supabase
-deployment or model evaluation has been executed yet — credentials required.**
+**Premium product experience delivered (ADR-014).** A public landing page at
+`/` presents MNEMOS with a living 3D knowledge-network hero, an interactive
+pipeline demonstration and distinctive feature/agent/evidence/memory sections.
+The authenticated application lives at `/app` with a refined dark-first design
+system, collapsible sidebar, real-data dashboard and polished conversation,
+evidence and memory experiences. All backend contracts, authentication and
+APIs are preserved.
 
-The system now implements the full research pipeline: provenance-aware ingestion
+The system implements the full research pipeline: provenance-aware ingestion
 (text/markdown/PDF/DOCX/notes), deterministic chunking with exact offsets, local
 384-d embeddings, hybrid RRF retrieval, grounded claim generation via OpenRouter,
 separate claim-level evidence verification, revision-aware memory with corrections

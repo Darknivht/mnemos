@@ -20,6 +20,7 @@ divergences to be recorded, not tolerated silently).
 | [ADR-011](docs/adr/ADR-011-local-embeddings.md) | 2026-11-20 | Local all-MiniLM-L6-v2 embeddings (384-d, verified); OpenRouter not used for embeddings | Accepted | Confirms TD-03; documents gateway incompatibility |
 | [ADR-012](docs/adr/ADR-012-chunking-strategy.md) | 2026-11-20 | Paragraph-window-v1 chunking: 1200 chars / 200 overlap, exact offsets, deterministic | Accepted (values tunable in 4C) | Implements TD-12 initial values |
 | [ADR-013](docs/adr/ADR-013-hybrid-retrieval-rrf.md) | 2026-11-20 | Hybrid retrieval via RRF(k=60) over pgvector cosine + PostgreSQL FTS; floor 0.30 | Accepted | Implements FR-020/021, TD-04 |
+| [ADR-014](docs/adr/ADR-014-premium-redesign.md) | 2026-11-20 | Premium redesign: dark-first identity, landing at /, app at /app, motion + lucide + lazy Babylon hero | Accepted | Frontend-only; backend contracts preserved |
 
 ## Decisions deferred (tracked, not yet made)
 

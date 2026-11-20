@@ -3,9 +3,24 @@
 Persistent status record. Items are marked complete **only** when acceptance criteria are
 verified. Updated at every task boundary.
 
-- **Current phase:** 2–4 milestone — Phase 2 ✅ code / Phase 3 ✅ code / Phase 4 ✅ code (live DB + model evaluation pending credentials)
-- **Current task:** Milestone complete; awaiting owner approval for next steps
+- **Current phase:** Premium product redesign — ✅ COMPLETE (offline + browser verified)
+- **Current task:** Redesign delivered; awaiting owner review
 - **Last updated:** 2026-11-20
+
+## Redesign checklist — ✅ COMPLETE
+
+| Stage | Status | Verification |
+|---|---|---|
+| A audit + direction | ✅ | stack/pages/tokens audited; ADR-014 |
+| B design system + landing | ✅ | tokens, primitives, landing at /, hero 3D, demo, features, agents, evidence, memory, CTA/footer |
+| C authenticated app | ✅ | shell/sidebar, dashboard (real data), sign-in split; workspace/conversations/agents/sources/settings restyled via tokens |
+| D motion + 3D | ✅ | Reveal/Spotlight/Tilt; lazy Babylon hero w/ fallback; reduced-motion respected |
+| E responsive + quality | ✅ | 1440/1024/768/390/360 no overflow; keyboard/landmarks/tabindex fixed; build passes |
+
+Verification: frontend 51 tests, backend 194 tests, lint/types/build clean;
+live browser: WebGL hero renders, nav/dashboard/agents work, zero console
+errors; Lighthouse best-practices 100. Backend contracts/auth/APIs unchanged.
+Live Supabase/model evaluation still pending credentials (unchanged from 4C).
 
 ## Phase 3 checklist — ✅ CODE COMPLETE / ⚠️ LIVE VERIFICATION PENDING
 
