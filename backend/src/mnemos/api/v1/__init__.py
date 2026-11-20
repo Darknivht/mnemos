@@ -17,6 +17,7 @@ from mnemos.api.v1.knowledge import router as knowledge_router
 from mnemos.api.v1.me import router as me_router
 from mnemos.api.v1.memory import router as memory_router
 from mnemos.api.v1.meta import router as meta_router
+from mnemos.api.v1.observability import router as observability_router
 from mnemos.api.v1.retrieval import router as retrieval_router
 from mnemos.api.v1.workspaces import router as workspaces_router
 
@@ -30,3 +31,4 @@ router.include_router(retrieval_router)
 router.include_router(chat_router)
 router.include_router(conversations_router)
 router.include_router(memory_router)
+router.include_router(observability_router)

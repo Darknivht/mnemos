@@ -9,11 +9,12 @@ from __future__ import annotations
 
 from typing import Literal
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 
 from mnemos.agents.orchestrator import Orchestrator
 from mnemos.api.deps import AuthDep, SettingsDep
+from mnemos.api.rate_limit import enforce_rate_limit
 from mnemos.contracts.generation import GroundedAnswer
 from mnemos.errors import ValidationFailure
 from mnemos.integrations.openrouter import OpenRouterAdapter
@@ -42,7 +43,7 @@ class AskResponse(BaseModel):
     evidence_count: int
 
 
-@router.post("/ask", response_model=AskResponse)
+@router.post("/ask", response_model=AskResponse, dependencies=[Depends(enforce_rate_limit)])
 def ask(
     request: Request,
     auth: AuthDep,

@@ -261,3 +261,140 @@ class KnowledgeRepository:
             self._client.table("chunk").update(changes).eq("id", chunk_id).execute()
         except APIError as exc:
             raise _translate(exc, "chunk.status") from exc
+
+    # --- read APIs for memory / traces / usage (Stage 1) ---
+
+    def list_revisions(self, workspace_id: str) -> list[dict[str, Any]]:
+        """Revision links visible within a workspace (RLS filters rows)."""
+        try:
+            result = (
+                self._client.table("revision_link")
+                .select(
+                    "*,chunk!revision_link_from_chunk_fkey(document_version(source_id,source(workspace_id,title)))"
+                )
+                .order("created_at", desc=True)
+                .execute()
+            )
+        except APIError as exc:
+            raise _translate(exc, "revision.list") from exc
+        rows: list[dict[str, Any]] = []
+        for row in result.data:
+            if not isinstance(row, dict):
+                continue
+            chunk = row.get("chunk")
+            workspace = None
+            if isinstance(chunk, dict):
+                version = chunk.get("document_version")
+                if isinstance(version, dict):
+                    source = version.get("source")
+                    if isinstance(source, dict):
+                        workspace = source.get("workspace_id")
+            if workspace == workspace_id:
+                rows.append(row)
+        return rows
+
+    def list_chunks_for_workspace(self, workspace_id: str) -> list[ChunkRecord]:
+        try:
+            versions = (
+                self._client.table("document_version")
+                .select("id,source!inner(workspace_id)")
+                .eq("source.workspace_id", workspace_id)
+                .execute()
+            )
+            version_ids = [v["id"] for v in versions.data if isinstance(v, dict)]
+            if not version_ids:
+                return []
+            result = (
+                self._client.table("chunk")
+                .select("*")
+                .in_("document_version_id", version_ids)
+                .order("capture_ts", desc=True)
+                .execute()
+            )
+        except APIError as exc:
+            raise _translate(exc, "chunk.list_workspace") from exc
+        return [ChunkRecord.model_validate(r) for r in result.data]
+
+    def get_interaction(self, interaction_id: str) -> dict[str, Any] | None:
+        try:
+            result = (
+                self._client.table("interaction")
+                .select("*")
+                .eq("id", interaction_id)
+                .limit(1)
+                .execute()
+            )
+        except APIError as exc:
+            raise _translate(exc, "interaction.get") from exc
+        if not result.data or not isinstance(result.data[0], dict):
+            return None
+        return dict(result.data[0])
+
+    def list_steps(self, interaction_id: str) -> list[dict[str, Any]]:
+        try:
+            result = (
+                self._client.table("step")
+                .select("*")
+                .eq("interaction_id", interaction_id)
+                .order("ordinal")
+                .execute()
+            )
+        except APIError as exc:
+            raise _translate(exc, "step.list") from exc
+        return [dict(r) for r in result.data if isinstance(r, dict)]
+
+    def usage_summary(self, workspace_id: str) -> dict[str, Any]:
+        """Aggregate actual recorded model usage for a workspace (no invented cost)."""
+        try:
+            interactions = (
+                self._client.table("interaction")
+                .select("id")
+                .eq("workspace_id", workspace_id)
+                .execute()
+            )
+            ids = [i["id"] for i in interactions.data if isinstance(i, dict)]
+            if not ids:
+                return {
+                    "requests": 0,
+                    "model_calls": 0,
+                    "prompt_tokens": 0,
+                    "completion_tokens": 0,
+                    "by_model": {},
+                }
+            steps = (
+                self._client.table("step")
+                .select("model_id,usage")
+                .in_("interaction_id", ids)
+                .execute()
+            )
+        except APIError as exc:
+            raise _translate(exc, "usage.summary") from exc
+        by_model: dict[str, dict[str, int]] = {}
+        calls = prompt = completion = 0
+        for step in steps.data:
+            if not isinstance(step, dict):
+                continue
+            model = step.get("model_id")
+            if not isinstance(model, str) or not model:
+                continue
+            calls += 1
+            usage = step.get("usage")
+            p = c = 0
+            if isinstance(usage, dict):
+                p = int(usage.get("prompt_tokens", 0))
+                c = int(usage.get("completion_tokens", 0))
+            prompt += p
+            completion += c
+            entry = by_model.setdefault(
+                model, {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
+            )
+            entry["calls"] += 1
+            entry["prompt_tokens"] += p
+            entry["completion_tokens"] += c
+        return {
+            "requests": len(ids),
+            "model_calls": calls,
+            "prompt_tokens": prompt,
+            "completion_tokens": completion,
+            "by_model": by_model,
+        }

@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, File, Form, Request, Response, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, Request, Response, UploadFile, status
 
 from mnemos.api.deps import AuthDep, SettingsDep
+from mnemos.api.rate_limit import enforce_rate_limit
 from mnemos.contracts.knowledge import NoteCreate, SourceDetail, SourceList, SourceRecord
 from mnemos.db.knowledge_repository import KnowledgeRepository
 from mnemos.db.supabase_repositories import SupabaseWorkspaceRepository
@@ -32,7 +33,12 @@ def list_sources(
     return SourceList(sources=service.list_sources(auth.user_id, workspace_id))
 
 
-@router.post("/upload", response_model=SourceRecord, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/upload",
+    response_model=SourceRecord,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(enforce_rate_limit)],
+)
 async def upload_document(
     request: Request,
     auth: AuthDep,

@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from mnemos import __version__
 from mnemos.api.errors import register_exception_handlers
+from mnemos.api.rate_limit import make_limiter
 from mnemos.api.router import api_router
 from mnemos.config import Settings, get_settings
 from mnemos.contracts.common import HealthResponse
@@ -61,6 +62,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.state.settings = resolved
     app.state.token_verifier = TokenVerifier(resolved)
+    app.state.rate_limiter = make_limiter(resolved)
     app.include_router(api_router)
 
     @app.get("/health", response_model=HealthResponse, tags=["foundation"])
@@ -78,6 +80,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 ),
             },
         )
+
+    @app.get("/ready", tags=["foundation"])
+    def ready() -> dict[str, object]:
+        """Readiness: configuration-level check, distinct from liveness.
+
+        Reports whether required integrations are CONFIGURED. It deliberately
+        does not make live network calls on every probe (cheap, deterministic);
+        live connectivity is verified by the integration suite and the
+        deployment checklist, not by a per-request probe.
+        """
+        supabase_ok = resolved.supabase_configured
+        model_ok = resolved.openrouter_configured and bool(resolved.openrouter_model_default)
+        return {
+            "ready": supabase_ok,  # database is the hard dependency
+            "checks": {
+                "supabase_configured": supabase_ok,
+                "model_configured": model_ok,
+            },
+            "note": "configuration-level readiness; live connectivity verified separately",
+        }
 
     return app
 

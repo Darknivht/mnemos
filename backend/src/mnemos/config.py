@@ -74,6 +74,9 @@ class Settings(BaseSettings):
     openrouter_model_verification: str = ""
     openrouter_timeout_seconds: float = Field(default=60.0, gt=0)
     openrouter_max_retries: int = Field(default=3, ge=0, le=10)
+    # Expensive-operation rate limit (asks/uploads) per identity per minute.
+    # 0 disables (tests/dev). Single-process in-memory limiter (ADR-015).
+    expensive_rate_limit_per_minute: int = Field(default=20, ge=0, le=1000)
 
     @field_validator("supabase_url")
     @classmethod

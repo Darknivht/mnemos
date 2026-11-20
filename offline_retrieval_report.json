@@ -1,0 +1,142 @@
+{
+  "dataset_version": "mnemos-eval-v1",
+  "executed_at": "2026-11-20T19:41:31.864630+00:00",
+  "mode": "offline: real local embeddings + production RRF; in-memory store",
+  "lexical_note": "token-overlap approximation of PostgreSQL FTS (not identical)",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunking": {
+    "method": "paragraph-window-v1",
+    "chunk_size": 1200,
+    "overlap": 200
+  },
+  "k": 5,
+  "relevance_floor": 0.3,
+  "aggregate": {
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.26666666666666666,
+    "mrr": 1.0,
+    "ndcg_at_k": 0.986620131524698
+  },
+  "per_case": [
+    {
+      "case_id": "direct-01",
+      "category": "direct",
+      "question": "Who is the course coordinator for SWE401?",
+      "relevant_chunks": [
+        "syllabus-v1:0"
+      ],
+      "ranked_chunks": [
+        "syllabus-v1:0",
+        "syllabus-v2:0",
+        "notice-conflict:0",
+        "handbook:0",
+        "notice-conflict-2:0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0
+    },
+    {
+      "case_id": "direct-02",
+      "category": "direct",
+      "question": "What is the reference number for project enquiries?",
+      "relevant_chunks": [
+        "handbook:0"
+      ],
+      "ranked_chunks": [
+        "handbook:0",
+        "syllabus-v1:0",
+        "notice-conflict-2:0",
+        "notice-conflict:0",
+        "syllabus-v2:0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0
+    },
+    {
+      "case_id": "direct-03",
+      "category": "direct",
+      "question": "Where is the department office located?",
+      "relevant_chunks": [
+        "handbook:0"
+      ],
+      "ranked_chunks": [
+        "handbook:0",
+        "syllabus-v1:0",
+        "notice-conflict-2:0",
+        "notice-conflict:0",
+        "syllabus-v2:0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0
+    },
+    {
+      "case_id": "multi-01",
+      "category": "multi_passage",
+      "question": "How and where do I submit my project report, and who coordinates the course?",
+      "relevant_chunks": [
+        "handbook:0",
+        "syllabus-v1:0"
+      ],
+      "ranked_chunks": [
+        "syllabus-v1:0",
+        "notice-conflict:0",
+        "handbook:0",
+        "syllabus-v2:0",
+        "notice-conflict-2:0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9197207891481876
+    },
+    {
+      "case_id": "revised-01",
+      "category": "revised",
+      "question": "What is the current final project submission deadline?",
+      "relevant_chunks": [
+        "syllabus-v2:0"
+      ],
+      "ranked_chunks": [
+        "syllabus-v2:0",
+        "syllabus-v1:0",
+        "notice-conflict-2:0",
+        "handbook:0",
+        "notice-conflict:0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0
+    },
+    {
+      "case_id": "conflict-01",
+      "category": "conflict",
+      "question": "When is the project defence?",
+      "relevant_chunks": [
+        "notice-conflict-2:0",
+        "notice-conflict:0"
+      ],
+      "ranked_chunks": [
+        "notice-conflict:0",
+        "notice-conflict-2:0",
+        "syllabus-v1:0",
+        "syllabus-v2:0",
+        "handbook:0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0
+    }
+  ],
+  "blocked": [
+    "Live-DB retrieval evaluation (needs Supabase credentials)",
+    "Generation/verification/memory evaluation (needs OpenRouter key)"
+  ]
+}
