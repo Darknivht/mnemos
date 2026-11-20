@@ -225,6 +225,32 @@ class KnowledgeRepository:
             raise _translate(exc, "chunk.get") from exc
         return ChunkRecord.model_validate(result.data[0]) if result.data else None
 
+    def chunk_scope(self, chunk_id: str) -> tuple[str, str] | None:
+        """Resolve (source_id, workspace_id) for a chunk; None if not visible."""
+        try:
+            result = (
+                self._client.table("chunk")
+                .select("document_version(source_id,source(workspace_id))")
+                .eq("id", chunk_id)
+                .limit(1)
+                .execute()
+            )
+        except APIError as exc:
+            raise _translate(exc, "chunk.scope") from exc
+        if not result.data or not isinstance(result.data[0], dict):
+            return None
+        version = result.data[0].get("document_version")
+        if not isinstance(version, dict):
+            return None
+        source = version.get("source")
+        if not isinstance(source, dict):
+            return None
+        source_id = version.get("source_id")
+        workspace_id = source.get("workspace_id")
+        if not isinstance(source_id, str) or not isinstance(workspace_id, str):
+            return None
+        return source_id, workspace_id
+
     def update_chunk_status(
         self, chunk_id: str, status: str, successor_id: str | None = None
     ) -> None:
