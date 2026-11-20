@@ -3,9 +3,31 @@
 Persistent status record. Items are marked complete **only** when acceptance criteria are
 verified. Updated at every task boundary.
 
-- **Current phase:** 2–4 milestone — Phase 2 ✅ code (DB verification pending) / Phase 3 ⏳ / Phase 4 ⏳
-- **Current task:** Phase 3A — hybrid retrieval and evidence ranking
+- **Current phase:** 2–4 milestone — Phase 2 ✅ code / Phase 3 ✅ code / Phase 4 ✅ code (live DB + model evaluation pending credentials)
+- **Current task:** Milestone complete; awaiting owner approval for next steps
 - **Last updated:** 2026-11-20
+
+## Phase 3 checklist — ✅ CODE COMPLETE / ⚠️ LIVE VERIFICATION PENDING
+
+| Subphase | Status | Verification |
+|---|---|---|
+| 3A hybrid retrieval | ✅ RRF + pgvector + FTS, evidence contract | 12 unit tests; SQL functions in integration suite (skip) |
+| 3B grounded generation + baseline | ✅ adapter, claims, abstention, fair baseline, conversations | 15 adapter + generation tests; live model calls pending creds |
+| 3C claim verification + inspection | ✅ separate call, DB-resolved evidence, failure≠support, UI | verification tests + AnswerPanel tests; live pending creds |
+
+## Phase 4 checklist — ✅ CODE COMPLETE / ⚠️ LIVE EVALUATION PENDING
+
+| Subphase | Status | Verification |
+|---|---|---|
+| 4A revision-aware memory | ✅ corrections, transitions, history, conflicts | 15 memory tests; E2E revision test written (skip) |
+| 4B agents + orchestration + direct mode | ✅ deterministic orchestrator, 4 components, APIs, UI | 12 orchestrator tests; agent/conversation UI tests |
+| 4C integration + evaluation + hardening | ✅ framework, dataset, scoring, runner, security tests, docs | 194 backend + 46 frontend tests pass; **live evaluation NOT run (no creds)** |
+
+**Honest status:** all nine subphases are implemented and offline-verified.
+Live Supabase deployment and the model-based evaluation require credentials
+and Docker that are absent on this machine; integration tests skip with stated
+reasons and the evaluation runner refuses to fabricate results. Run instructions:
+docs/SUPABASE.md §8a, docs/EVALUATION_PROTOCOL.md.
 
 ## Phase 2 checklist — ✅ CODE COMPLETE / ⚠️ DB EXECUTION PENDING INFRASTRUCTURE
 

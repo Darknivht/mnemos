@@ -10,6 +10,38 @@ product increment; the project does not use semantic-release automation.
 
 ## [Unreleased]
 
+### Added — Phases 3 & 4: retrieval, generation, verification, memory, orchestration, evaluation (2026-11-20)
+
+- **3A** Hybrid retrieval: RRF fusion over pgvector cosine + PostgreSQL FTS
+  (SECURITY INVOKER, RLS-scoped), relevance floor, bounded limits, stable
+  evidence refs, diagnostic-only scores (ADR-013). 12 unit tests.
+- **3B** OpenRouter adapter (config models, typed errors, bounded retries,
+  usage logging); grounded claim generation with evidence-id enforcement and
+  abstention; conventional RAG baseline as a distinct fair path; conversation
+  persistence. 15 adapter fault-injection tests + generation tests.
+- **3C** Claim-level verification: separate model call, DB-resolved evidence,
+  foreign/invalid refs rejected pre-call, failure≠support, conflicts reported
+  with both sides; rule-based answer status; evidence inspection UI.
+- **4A** Revision-aware memory: corrections create new versions/chunks with
+  explicit links (old preserved), restricted status transitions, history,
+  user-only conflict resolution. 15 memory tests.
+- **4B** Deterministic orchestrator (validate→retrieve→generate→verify→status
+  →trace), direct-specialist conversation mode, chat/conversations/memory APIs,
+  agent directory + conversation UI wired to real APIs. 12 orchestrator tests.
+- **4C** Evaluation framework: synthetic dataset (5 scenarios), deterministic
+  scoring (whole-answer vs attribution separated), IR metrics, reproducible
+  runner requiring live credentials (no fabricated results); prompt-injection
+  structural tests; E2E integration suite. Docs: AGENT_ARCHITECTURE,
+  RETRIEVAL_DESIGN, INGESTION_PIPELINE, EVIDENCE_VERIFICATION,
+  MEMORY_REVISION_MODEL, EVALUATION_PROTOCOL/DATASET, SECURITY_REVIEW,
+  DEPLOYMENT_GUIDE, USER_GUIDE.
+- Tests: backend 194 passing (+94) + 4 slow real-model; 24 integration tests
+  written (skip without stack). Frontend 46 passing (+7). ruff/mypy/eslint/tsc
+  clean; builds pass.
+- **NOT executed:** live Supabase deployment, live model evaluation (no
+  credentials/Docker on this machine) — reported honestly, run instructions
+  in docs/SUPABASE.md §8a and docs/EVALUATION_PROTOCOL.md.
+
 ### Added — Phase 2: knowledge infrastructure and ingestion (2026-11-20)
 
 - **2A** Knowledge schema migration: source/document_version/chunk/embedding,

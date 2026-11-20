@@ -13,15 +13,17 @@ answer produce an explicit insufficient-evidence response — never an invented 
 
 ## Current development status
 
-**Phase 1 — application foundation: 1A ✅ / 1B ✅ code (DB verification pending credentials) /
-1C ✅. No knowledge-engine features are implemented.**
+**Phases 2–4 implemented (code complete, offline-verified). No live Supabase
+deployment or model evaluation has been executed yet — credentials required.**
 
-The application shell is live: responsive sidebar/drawer navigation, home with real system
-status, workspace management against protected APIs (when Supabase is connected), a
-conversation UI foundation for both orchestrated and direct-specialist modes, an honest
-agent directory, and working theme settings. Supabase migrations, RLS and auth integration
-are implemented; database execution awaits a Supabase project or Docker
-(see [docs/SUPABASE.md](docs/SUPABASE.md) §8a). See [TRACKER.md](TRACKER.md).
+The system now implements the full research pipeline: provenance-aware ingestion
+(text/markdown/PDF/DOCX/notes), deterministic chunking with exact offsets, local
+384-d embeddings, hybrid RRF retrieval, grounded claim generation via OpenRouter,
+separate claim-level evidence verification, revision-aware memory with corrections
+and conflicts, a deterministic four-component orchestrator with direct-specialist
+conversations, and a reproducible evaluation framework against a conventional RAG
+baseline. See [TRACKER.md](TRACKER.md) for verified vs pending status, and
+[docs/EVALUATION_PROTOCOL.md](docs/EVALUATION_PROTOCOL.md) to run the evaluation.
 
 ## Technology stack
 
