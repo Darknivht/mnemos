@@ -155,6 +155,10 @@ class OpenRouterAdapter:
             "X-Title": "MNEMOS",
         }
         url = f"{base_url}/chat/completions"
+        if self._settings.llm_provider == "google":
+            # Google's OpenAI-compatible layer requires the key as a query
+            # parameter as well as the Bearer header (verified live 2026-11-22).
+            url = f"{url}?key={api_key}"
         max_retries = self._settings.openrouter_max_retries
         timeout = self._settings.openrouter_timeout_seconds
         start = time.perf_counter()

@@ -77,6 +77,7 @@ class TestProviderSelection:
         result = adapter.chat([{"role": "user", "content": "hi"}])
         assert seen["url"] == (
             "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+            "?key=AIza-test-key"
         )
         assert seen["auth"] == "Bearer AIza-test-key"
         assert seen["body"]["model"] == "gemini-2.0-flash"
