@@ -1,8 +1,15 @@
 import json
+from pathlib import Path
 
-r = json.load(open("../evaluation_report_google.json", encoding="utf-8"))
+with Path("../evaluation_report_google.json").open(encoding="utf-8") as f:
+    r = json.load(f)
 print("retrieval:", r["retrieval_quality"])
-print("model:", r["configuration"]["generation_model"], "| provider:", r["configuration"].get("model_provider"))
+print(
+    "model:",
+    r["configuration"]["generation_model"],
+    "| provider:",
+    r["configuration"].get("model_provider"),
+)
 for sysname in ("mnemos", "baseline"):
     print("---", sysname)
     for c in r["per_case"][sysname]:

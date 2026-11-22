@@ -27,12 +27,23 @@ def _require_url(settings: Settings) -> str:
 
 
 def user_client(settings: Settings, access_token: str) -> Client:
-    """RLS-enforced client acting as the authenticated user."""
+    """RLS-enforced client acting as the authenticated user.
+
+    The user's JWT is set on the SHARED client headers, not only on PostgREST:
+    supabase-py's `postgrest.auth()` updates the REST sub-client alone, leaving
+    the Storage sub-client sending the anon key as Authorization — storage
+    uploads then run as `anon` and fail RLS (verified live 2026-11-22). Setting
+    the Authorization header at the client level covers REST, Storage and Auth
+    uniformly; every sub-client inherits it.
+    """
     url = _require_url(settings)
     anon = settings.supabase_anon_key.get_secret_value()
     if not anon:
         raise ServiceUnavailable("Supabase is not configured on this server.")
     client = create_client(url, anon)
+    # Set the user JWT on the shared headers BEFORE any sub-client is lazily
+    # constructed, so REST, Storage and Auth all inherit it.
+    client.options.headers["Authorization"] = f"Bearer {access_token}"
     client.postgrest.auth(access_token)
     return client
 
