@@ -58,6 +58,12 @@ def setup_logging(level: str = "INFO", *, json_output: bool = False) -> None:
     root.setLevel(level)
     # uvicorn access logs duplicate our request middleware; keep warnings only.
     logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
+    # httpx INFO logs include full request URLs. The Google provider carries
+    # the API key as a query parameter, so those logs would leak a secret
+    # (NFR-004). Keep httpx at WARNING; our adapter logs model calls itself
+    # (identity/settings/usage only, never URLs or keys).
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpx2").setLevel(logging.WARNING)
 
 
 class _RequestIdFilter(logging.Filter):
