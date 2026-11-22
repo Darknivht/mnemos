@@ -7,6 +7,25 @@ verified. Updated at every task boundary.
 - **Current task:** Awaiting Supabase/OpenRouter credentials for live verification + deployment
 - **Last updated:** 2026-11-20
 
+## Live verification — ✅ COMPLETE (2026-11-22, hosted Supabase project)
+
+Credentials provided; project linked; migrations applied (5 total incl. 2 fixes).
+- **24/24 integration tests pass** against the live DB: RLS isolation (A/B/anon),
+  storage privacy + signed URLs, ingestion→retrieval→correction→revision
+  lifecycle, conversation ownership, model E2E.
+- **Two real schema defects found & fixed** (reviewed migrations): workspace
+  SELECT policy RETURNING visibility; audit-field FKs → ON DELETE SET NULL.
+- **First real MNEMOS-vs-RAG evaluation executed** (8 cases): honestly mixed,
+  confounded by the free preview model — see EVALUATION_RESULTS.md.
+- **Full browser walkthrough passed**: register → workspace → note ingestion →
+  orchestrated ask → supported claim + verbatim evidence → execution trace →
+  correction → superseded/current memory → revision-aware retrieval. Mobile
+  390/360/768 verified. Two UX timeout/refresh defects found & fixed.
+
+Remaining: a fair model comparison needs a structured-output-capable model
+(the configured free preview model rate-limits and emits invalid schemas);
+production hosting deployment (config ready, not yet hosted).
+
 ## Software completion (Stages 0–6) — see PHASE_STATUS.md
 
 | Stage | Status |
