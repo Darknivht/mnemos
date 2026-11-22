@@ -1,80 +1,86 @@
-# EVALUATION_RESULTS.md — First Live MNEMOS vs Conventional RAG Run
+# EVALUATION_RESULTS.md — MNEMOS vs Conventional RAG (Live Runs)
 
-**Executed:** 2026-11-22 · git `31f8623` · dataset `mnemos-eval-v1` (8 eval cases)
-**Model:** `baidu/ernie-5.5-flash-preview:free` (OpenRouter free tier)
-**Embeddings:** local `all-MiniLM-L6-v2` (384-d) · **Retrieval:** RRF(k=60), floor 0.30, k=5
-**Raw data:** `evaluation_report.json` (per-case + aggregate, actual usage)
+Two live runs on the same dataset (`mnemos-eval-v1`, 8 eval cases), same corpus,
+same retrieval config, same model within each run. Raw per-case data:
+`evaluation_report.json` (run 1) and `evaluation_report_google.json` (run 2).
 
-> These are REAL measured results, reported as observed including failures.
-> They are strongly confounded by the free preview model (see Limitations).
-> No favourable conclusion is claimed.
+---
 
-## Aggregate (actual)
+## Run 2 — VALID COMPARISON (2026-11-22, Google AI Studio)
+
+**Model:** `gemini-3.1-flash-lite` (both systems) · provider `google` (ADR-015)
+**Embeddings:** local `all-MiniLM-L6-v2` · **Retrieval:** RRF(k=60), floor 0.30, k=5
+All 16 asks completed (8 per system, no provider failures).
 
 | Metric | MNEMOS | Baseline RAG |
 |---|---|---|
-| Answer accuracy | 0.333 | 0.500 |
-| Behaviour accuracy | 0.500 | 0.375 |
-| Attribution precision | 0.250 | 0.000 |
-| Evidence coverage | 0.458 | 0.000 |
-| Appropriate abstention | 1.000 | 0.000 |
+| Answer accuracy | **0.667** | 0.500 |
+| Behaviour accuracy | **0.750** | 0.375 |
+| Attribution precision | **0.563** | 0.000 |
+| Evidence coverage | **0.625** | 0.000 |
+| Appropriate abstention | **1.000** | 0.000 |
 | False abstention rate | 0.167 | 0.000 |
-| Conflict detection recall | 0.000 | 0.000 |
+| Conflict detection recall | **1.000** | 0.000 |
 | Update correctness | 1.000 | 1.000 |
-| Latency median (ms) | 15265 | 6111 |
-| Latency p95 (ms) | 44398 | 22936 |
-| Model calls | 7 | 6 |
-| Prompt tokens | 3876 | 1466 |
-| Completion tokens | 4597 | 557 |
+| Latency median (ms) | 12027 | 9649 |
+| Latency p95 (ms) | 13375 | 17009 |
+| Model calls | 8 | 8 |
+| Prompt tokens | 5017 | 2033 |
+| Completion tokens | 815 | 152 |
 
-Retrieval quality (MNEMOS, ground-truth chunks): recall@5 **0.75**, precision@5 **0.20**,
-MRR **0.833**, nDCG@5 **0.769**.
+Retrieval quality (ground-truth chunks): recall@5 0.75 · precision@5 0.20 ·
+MRR 0.833 · nDCG@5 0.769.
 
-## What the results actually show
+### Findings (as observed)
 
-**MNEMOS's distinguishing behaviours worked where the model cooperated:**
-- Appropriate abstention **1.0** vs baseline **0.0** — MNEMOS refused both
-  unanswerable questions; the baseline answered them (hallucination risk).
-- Attribution precision **0.25** and evidence coverage **0.46** vs **0.0/0.0** —
-  the baseline produces no claim-level evidence at all (by design).
-- Update correctness **1.0** for both — the revised deadline was returned current.
-- direct-03 and revised-01: fully supported, correct, attribution 1.0.
+**MNEMOS advantages measured:**
+- **Abstention:** refused both unanswerable questions; the baseline answered
+  both (unsupported assertions). Appropriate abstention 1.0 vs 0.0.
+- **Conflict handling:** reported the conflicting defence dates with both
+  sources (recall 1.0); the baseline silently picked one.
+- **Attribution:** every answered claim carries verification-established
+  evidence (precision 0.563, coverage 0.625); baseline has none by design.
+- **Answer accuracy:** 0.667 vs 0.500 on this set.
+- **Revision:** both returned the current deadline (update correctness 1.0) —
+  note the baseline benefits from the same supersession-filtered retrieval;
+  the difference is MNEMOS also preserves and exposes the history.
 
-**Where MNEMOS underperformed (honest negative findings):**
-- Answer accuracy **lower** than baseline (0.333 vs 0.5). Causes visible per-case:
-  - direct-01: false abstention (model declined an answerable question).
-  - direct-02: retrieval returned nothing met the floor (0 model calls) — a
-    retrieval/lexical gap for the reference-number query in this run.
-  - multi-01 & conflict-01: model produced claims but verification failed
-    (rate limit / invalid schema), so they scored unsupported/unverified.
-- Conflict detection recall **0.0** — the conflict case's verification call was
-  rate-limited/invalid, so no conflict was reported. NOT evidence the design
-  cannot detect conflicts; the verification step did not complete.
-- Higher latency and token cost (verification + claim decomposition) — the
-  expected trade-off, here worsened by free-tier throttling and retries.
+**MNEMOS failures (honest negatives):**
+- **direct-01 false abstention:** declined an answerable question
+  ("Who is the course coordinator?") — 1 of 6 answerable cases (0.167).
+- **multi-01 incomplete:** claims were attributed (attr 1.0) but the combined
+  answer missed a required criterion (portal + coordinator across passages).
+- **Cost/latency trade-off:** ~2.5× prompt tokens and ~5× completion tokens;
+  median latency +2.4s (verification call). p95 was actually lower than the
+  baseline's (13.4s vs 17.0s) in this run.
 
-## Dominant confounder: the model
+### Scope limits
+8 cases, one small synthetic corpus, one model. These results demonstrate the
+mechanisms work and quantify trade-offs on this set; they do NOT support broad
+generalizations. Per-case reporting is preserved precisely because aggregates
+can conceal scenario failures.
 
-`baidu/ernie-5.5-flash-preview:free` is a free preview model with:
-- Aggressive rate limits → several calls returned 429 (recorded as errors).
-- Unreliable structured-output adherence → `InvalidModelOutput` on verification.
-This violates the capability assumption in ADR-004 (structured output must be
-verified per model). The architecture behaved correctly under failure (explicit
-error/unverified statuses, no fabricated success), but the model choice prevents
-a fair measure of the design's true capability.
+---
 
-## Required next step for a valid comparison
+## Run 1 — CONFOUNDED, RETAINED FOR HONESTY (2026-11-22, OpenRouter free tier)
 
-Re-run with a model that reliably supports JSON-schema structured output and has
-adequate rate limits (e.g. a paid `openai/gpt-4o-mini` or
-`google/gemini-2.0-flash-001`), keeping everything else identical. The runner,
-dataset, scoring and baseline are unchanged and reproducible:
+**Model:** `baidu/ernie-5.5-flash-preview:free`. Rate limits (429) and
+schema-invalid outputs aborted several verification/generation calls.
+MNEMOS answer accuracy 0.333 vs baseline 0.5; abstention 1.0 vs 0.0;
+conflict recall 0.0 (verification never completed). The architecture degraded
+honestly (explicit error/unverified, no fabricated success) but the model could
+not reliably execute the design. Full data: `evaluation_report.json`.
+This run motivated ADR-015 (provider configurability) and is reported as a
+provider-capability finding, not an architecture finding.
+
+---
+
+## Reproducibility
+
+Both reports record: dataset version, git rev, timestamp, provider + model id,
+embedding model, chunking/retrieval config, workspace id, per-case outcomes,
+actual token usage. Re-run:
 ```
-uv run python -m mnemos.evaluation.runner --report ../evaluation_report.json --k 5
+uv run python -m mnemos.evaluation.runner --report ../evaluation_report_google.json --k 5
 ```
-
-## Reproducibility record
-Dataset version, git rev, model id, embedding model, chunking + retrieval config,
-workspace id, per-case outcomes and actual token usage are all in
-`evaluation_report.json`. Cost is not fabricated (pricing not stored); tokens are
-measured. Small dataset (8 cases) — no broad generalization is warranted.
+Cost: Google free tier (no charge); tokens measured, pricing not fabricated.
