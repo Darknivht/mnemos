@@ -125,10 +125,19 @@ class TestWorkspaceIsolation:
 
 
 class TestStorageIsolation:
+    @pytest.fixture
+    def workspace_a(self, user_a: IntegrationUser) -> str:
+        created = (
+            user_a.client.table("workspace")
+            .insert({"owner_id": user_a.id, "name": f"stor-{uuid.uuid4().hex[:8]}"})
+            .execute()
+        )
+        return str(created.data[0]["id"])
+
     def test_private_bucket_blocks_anonymous(
-        self, supabase_url: str, anon_key: str, user_a: IntegrationUser
+        self, supabase_url: str, anon_key: str, user_a: IntegrationUser, workspace_a: str
     ) -> None:
-        path = f"{user_a.id}/{uuid.uuid4()}/probe.txt"
+        path = f"{user_a.id}/{workspace_a}/probe.txt"
         user_a.client.storage.from_("documents").upload(
             path, b"probe", {"content-type": "text/plain"}
         )
@@ -140,17 +149,17 @@ class TestStorageIsolation:
         assert "token=" not in public  # no signed token embedded
 
     def test_user_cannot_read_foreign_object(
-        self, user_a: IntegrationUser, user_b: IntegrationUser
+        self, user_a: IntegrationUser, user_b: IntegrationUser, workspace_a: str
     ) -> None:
-        path = f"{user_a.id}/{uuid.uuid4()}/secret.txt"
+        path = f"{user_a.id}/{workspace_a}/secret.txt"
         user_a.client.storage.from_("documents").upload(
             path, b"private", {"content-type": "text/plain"}
         )
         with pytest.raises(StorageApiError):
             user_b.client.storage.from_("documents").download(path)
 
-    def test_owner_can_sign_url(self, user_a: IntegrationUser) -> None:
-        path = f"{user_a.id}/{uuid.uuid4()}/own.txt"
+    def test_owner_can_sign_url(self, user_a: IntegrationUser, workspace_a: str) -> None:
+        path = f"{user_a.id}/{workspace_a}/own.txt"
         user_a.client.storage.from_("documents").upload(
             path, b"own", {"content-type": "text/plain"}
         )

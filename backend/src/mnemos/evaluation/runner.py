@@ -25,10 +25,12 @@ from supabase import create_client
 
 from mnemos.agents.orchestrator import Orchestrator
 from mnemos.config import Settings
+from mnemos.contracts.generation import GroundedAnswer
 from mnemos.contracts.retrieval import RetrievalRequest
 from mnemos.contracts.workspace import WorkspaceCreate
 from mnemos.db.knowledge_repository import KnowledgeRepository
 from mnemos.db.supabase_repositories import SupabaseWorkspaceRepository
+from mnemos.errors import DomainError
 from mnemos.evaluation.corpus import DATASET_VERSION, DOCUMENTS, eval_cases
 from mnemos.evaluation.metrics import aggregate, retrieval_metrics
 from mnemos.evaluation.scoring import CaseScore, aggregate_scores, score_case
@@ -134,26 +136,45 @@ def run(report_path: Path, k: int = 5) -> None:
     for system, baseline in systems.items():
         for case in cases:
             start = time.perf_counter()
-            ask_result = orchestrator.ask(user_id, ws_id, case.question, baseline=baseline)
+            try:
+                ask_result = orchestrator.ask(user_id, ws_id, case.question, baseline=baseline)
+                answer = ask_result.answer
+                interaction_id = ask_result.interaction_id
+            except DomainError as exc:
+                # Provider failure (rate limit / timeout / unavailable): record an
+                # explicit error outcome, never crash or fabricate success.
+                answer = GroundedAnswer(
+                    answer_text="",
+                    claims=[],
+                    answer_status="error",
+                    evidence_refs=[],
+                    model_id=None,
+                    decline_reason=exc.message,
+                )
+                interaction_id = None
             latency_ms = int((time.perf_counter() - start) * 1000)
-            steps_result = (
-                client.table("step")
-                .select("usage,model_id")
-                .eq("interaction_id", ask_result.interaction_id)
-                .execute()
-            )
-            steps = [dict(s) for s in steps_result.data if isinstance(s, dict)]
+            steps: list[dict[str, Any]] = []
+            if interaction_id:
+                steps_result = (
+                    client.table("step")
+                    .select("usage,model_id")
+                    .eq("interaction_id", interaction_id)
+                    .execute()
+                )
+                steps = [dict(s) for s in steps_result.data if isinstance(s, dict)]
             model_calls, prompt_tokens, completion_tokens = _usage_totals(steps)
             results[system].append(
                 score_case(
                     case,
-                    ask_result.answer,
+                    answer,
                     latency_ms,
                     model_calls,
                     prompt_tokens,
                     completion_tokens,
                 )
             )
+            # Pace requests to respect free-tier provider rate limits.
+            time.sleep(2.0)
             if system == "mnemos":
                 relevant = {cid for d in case.relevant_doc_ids for cid in doc_chunks.get(d, [])}
                 if relevant:
