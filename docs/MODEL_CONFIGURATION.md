@@ -1,8 +1,23 @@
 # MODEL_CONFIGURATION.md — MNEMOS (Phase 6C)
 
 ## Principle
-OpenRouter is a routing/model-access layer, NOT a model. No model id is
+The model-access layer is a routing gateway, NOT a model. No model id is
 hardcoded. Selection is configuration; capabilities are verified per model.
+
+## Provider selection (ADR-015)
+`LLM_PROVIDER=openrouter|google` (default `openrouter`, the approved primary).
+Both providers expose OpenAI-compatible chat-completions APIs; one adapter
+resolves endpoint/key/model from the active provider. Business logic is
+provider-agnostic.
+
+| Provider | Endpoint | Key source | Notes |
+|---|---|---|---|
+| OpenRouter (primary) | `https://openrouter.ai/api/v1` | openrouter.ai/keys | Approved in the proposal; many models |
+| Google AI Studio | `https://generativelanguage.googleapis.com/v1beta/openai` | aistudio.google.com/apikey | Free tier; reliable JSON schema; **free-tier inputs may be used for training** |
+
+**Privacy:** on Google's free tier, use synthetic/public corpora only, or
+disclose to users that content may be used for training. The evaluation corpus
+is synthetic. Paid tiers / OpenRouter avoid this depending on provider terms.
 
 ## Server-side variables (never in frontend)
 | Variable | Purpose |

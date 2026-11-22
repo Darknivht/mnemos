@@ -63,7 +63,13 @@ class Settings(BaseSettings):
     # either is sufficient for token verification (ADR-009).
     supabase_jwt_secret: SecretStr = SecretStr("")
 
-    # --- OpenRouter (server-side only; never exposed to the browser) ---
+    # --- Model access (server-side only; never exposed to the browser) ---
+    # Provider selection (ADR-015): openrouter (approved primary) or google
+    # (Google AI Studio, OpenAI-compatible endpoint). Business logic is
+    # provider-agnostic; only the adapter resolves this configuration.
+    llm_provider: Literal["openrouter", "google"] = "openrouter"
+
+    # --- OpenRouter ---
     openrouter_api_key: SecretStr = SecretStr("")
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     # Model identifiers are configuration, never code constants (FR-065).
@@ -74,6 +80,14 @@ class Settings(BaseSettings):
     openrouter_model_verification: str = ""
     openrouter_timeout_seconds: float = Field(default=60.0, gt=0)
     openrouter_max_retries: int = Field(default=3, ge=0, le=10)
+
+    # --- Google AI Studio (OpenAI-compatible endpoint) ---
+    google_api_key: SecretStr = SecretStr("")
+    google_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
+    google_model_default: str = ""
+    google_model_retrieval: str = ""
+    google_model_memory: str = ""
+    google_model_verification: str = ""
     # Expensive-operation rate limit (asks/uploads) per identity per minute.
     # 0 disables (tests/dev). Single-process in-memory limiter (ADR-015).
     expensive_rate_limit_per_minute: int = Field(default=20, ge=0, le=1000)
@@ -99,7 +113,7 @@ class Settings(BaseSettings):
             )
         return value
 
-    @field_validator("frontend_url", "openrouter_base_url")
+    @field_validator("frontend_url", "openrouter_base_url", "google_base_url")
     @classmethod
     def _validate_http_url(cls, value: str) -> str:
         value = value.strip().rstrip("/")
@@ -123,6 +137,44 @@ class Settings(BaseSettings):
     @property
     def openrouter_configured(self) -> bool:
         return not _is_placeholder(self.openrouter_api_key.get_secret_value())
+
+    @property
+    def google_configured(self) -> bool:
+        return not _is_placeholder(self.google_api_key.get_secret_value())
+
+    @property
+    def llm_configured(self) -> bool:
+        """Whether the SELECTED provider has a usable key."""
+        if self.llm_provider == "google":
+            return self.google_configured
+        return self.openrouter_configured
+
+    @property
+    def llm_model_default(self) -> str:
+        """Default model id for the SELECTED provider (never a code constant)."""
+        if self.llm_provider == "google":
+            return self.google_model_default
+        return self.openrouter_model_default
+
+    def llm_model_for(self, responsibility: str) -> str:
+        """Resolve the model id for a responsibility under the active provider.
+
+        Falls back to the provider default when no override is set. Empty
+        result means 'not configured' — the adapter refuses to call.
+        """
+        if self.llm_provider == "google":
+            override = {
+                "retrieval": self.google_model_retrieval,
+                "memory": self.google_model_memory,
+                "verification": self.google_model_verification,
+            }.get(responsibility, "")
+            return override or self.google_model_default
+        override = {
+            "retrieval": self.openrouter_model_retrieval,
+            "memory": self.openrouter_model_memory,
+            "verification": self.openrouter_model_verification,
+        }.get(responsibility, "")
+        return override or self.openrouter_model_default
 
     @property
     def cors_allowed_origins(self) -> list[str]:

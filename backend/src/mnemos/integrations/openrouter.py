@@ -85,12 +85,34 @@ class OpenRouterAdapter:
         self._settings = settings
         self._transport = transport  # test injection point
 
+    def _resolve_provider(self) -> tuple[str, str, str]:
+        """Return (api_key, base_url, default_model) for the active provider.
+
+        Provider selection is configuration (ADR-015). Both OpenRouter and
+        Google AI Studio expose OpenAI-compatible chat-completions APIs, so
+        the transport/protocol below is shared; only endpoint/key/model differ.
+        """
+        s = self._settings
+        if s.llm_provider == "google":
+            return (
+                s.google_api_key.get_secret_value(),
+                s.google_base_url,
+                s.google_model_default,
+            )
+        return (
+            s.openrouter_api_key.get_secret_value(),
+            s.openrouter_base_url,
+            s.openrouter_model_default,
+        )
+
     def _model_for(self, override: str | None) -> str:
-        model = (override or self._settings.openrouter_model_default).strip()
+        _, _, default_model = self._resolve_provider()
+        model = (override or default_model).strip()
         if not model:
             raise ModelNotConfigured(
-                "No model is configured. Set OPENROUTER_MODEL_DEFAULT (or a specialist "
-                "override) after model selection; the application never picks a model itself."
+                "No model is configured for the selected provider. Set the provider's "
+                "MODEL_DEFAULT (or a specialist override) after model selection; the "
+                "application never picks a model itself."
             )
         return model
 
@@ -107,9 +129,11 @@ class OpenRouterAdapter:
         response_format (capability must be verified for the chosen model —
         malformed output is rejected by the caller's schema validation).
         """
-        api_key = self._settings.openrouter_api_key.get_secret_value()
+        api_key, base_url, _ = self._resolve_provider()
         if not api_key or "your-" in api_key:
-            raise ModelNotConfigured("OPENROUTER_API_KEY is not configured.")
+            raise ModelNotConfigured(
+                f"The API key for provider '{self._settings.llm_provider}' is not configured."
+            )
         model = self._model_for(model_override)
         gen = generation or GenerationSettings()
 
@@ -130,7 +154,7 @@ class OpenRouterAdapter:
             "Content-Type": "application/json",
             "X-Title": "MNEMOS",
         }
-        url = f"{self._settings.openrouter_base_url}/chat/completions"
+        url = f"{base_url}/chat/completions"
         max_retries = self._settings.openrouter_max_retries
         timeout = self._settings.openrouter_timeout_seconds
         start = time.perf_counter()

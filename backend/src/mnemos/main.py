@@ -75,9 +75,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             environment=resolved.app_env,
             integrations={
                 "supabase": "configured" if resolved.supabase_configured else "not_configured",
-                "openrouter": (
-                    "configured" if resolved.openrouter_configured else "not_configured"
-                ),
+                "model": ("configured" if resolved.llm_configured else "not_configured"),
             },
         )
 
@@ -91,13 +89,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         deployment checklist, not by a per-request probe.
         """
         supabase_ok = resolved.supabase_configured
-        model_ok = resolved.openrouter_configured and bool(resolved.openrouter_model_default)
+        model_ok = resolved.llm_configured and bool(resolved.llm_model_default)
         return {
             "ready": supabase_ok,  # database is the hard dependency
             "checks": {
                 "supabase_configured": supabase_ok,
                 "model_configured": model_ok,
             },
+            "model_provider": resolved.llm_provider,
             "note": "configuration-level readiness; live connectivity verified separately",
         }
 

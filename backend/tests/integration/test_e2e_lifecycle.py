@@ -34,8 +34,13 @@ pytestmark = pytest.mark.integration
 
 
 def _model_configured() -> bool:
-    key = os.environ.get("OPENROUTER_API_KEY", "")
-    model = os.environ.get("OPENROUTER_MODEL_DEFAULT", "")
+    provider = os.environ.get("LLM_PROVIDER", "openrouter")
+    if provider == "google":
+        key = os.environ.get("GOOGLE_API_KEY", "")
+        model = os.environ.get("GOOGLE_MODEL_DEFAULT", "")
+    else:
+        key = os.environ.get("OPENROUTER_API_KEY", "")
+        model = os.environ.get("OPENROUTER_MODEL_DEFAULT", "")
     return bool(key) and "your-" not in key and bool(model)
 
 

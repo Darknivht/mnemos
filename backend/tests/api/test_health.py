@@ -30,7 +30,7 @@ class TestHealth:
         assert body["environment"] == "test"
         assert body["integrations"] == {
             "supabase": "not_configured",
-            "openrouter": "not_configured",
+            "model": "not_configured",
         }
 
     def test_health_reports_configured_integrations(self) -> None:
@@ -40,7 +40,7 @@ class TestHealth:
             openrouter_api_key="sk-or-v1-testvalue",
         ) as client:
             body = client.get("/health").json()
-        assert body["integrations"] == {"supabase": "configured", "openrouter": "configured"}
+        assert body["integrations"] == {"supabase": "configured", "model": "configured"}
 
     def test_health_never_leaks_secret_values(self) -> None:
         secret = "sk-or-v1-do-not-leak"

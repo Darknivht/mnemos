@@ -43,8 +43,10 @@ def _require_env() -> Settings:
     settings = Settings()
     if not settings.supabase_configured:
         raise SystemExit("SUPABASE_URL/ANON_KEY not configured; evaluation needs a live stack.")
-    if not settings.openrouter_configured or not settings.openrouter_model_default:
-        raise SystemExit("OPENROUTER_API_KEY and OPENROUTER_MODEL_DEFAULT required.")
+    if not settings.llm_configured or not settings.llm_model_default:
+        raise SystemExit(
+            f"Provider '{settings.llm_provider}' needs an API key and a default model."
+        )
     if not settings.supabase_service_key.get_secret_value():
         raise SystemExit("SUPABASE_SERVICE_KEY required to provision the evaluation user.")
     return settings
@@ -190,7 +192,8 @@ def run(report_path: Path, k: int = 5) -> None:
         "executed_at": datetime.now(UTC).isoformat(),
         "git_rev": _git_rev(),
         "configuration": {
-            "generation_model": settings.openrouter_model_default,
+            "generation_model": settings.llm_model_default,
+            "model_provider": settings.llm_provider,
             "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
             "chunking": {"method": "paragraph-window-v1", "chunk_size": 1200, "overlap": 200},
             "retrieval": {"strategy": "rrf(k=60)", "k": k, "relevance_floor": 0.30},
