@@ -1,7 +1,13 @@
 // Testing Library cleanup between tests (Vitest does not do this globally).
 import { cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { afterEach } from "vitest";
+import { afterEach, vi } from "vitest";
+
+// Tests must be deterministic regardless of the developer's real .env.local.
+// Force the "unconfigured" Supabase state so component tests never depend on
+// live credentials (and never make real network calls).
+vi.stubEnv("VITE_SUPABASE_URL", "");
+vi.stubEnv("VITE_SUPABASE_ANON_KEY", "");
 
 // Node ≥25 defines an experimental `localStorage` global (undefined without
 // --localstorage-file). Vitest's jsdom environment skips window keys that

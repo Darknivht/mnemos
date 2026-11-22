@@ -79,6 +79,8 @@ export class ChatApi {
       method: "POST",
       body: { chunk_id: chunkId, corrected_text: correctedText, reason },
       authToken: this.token,
+      // Corrections re-embed the new passage locally; allow for model load.
+      timeoutMs: 120_000,
     });
   }
 

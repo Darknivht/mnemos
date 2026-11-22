@@ -32,7 +32,7 @@ const STATUS_TONE: Record<ProcessingStatus, "neutral" | "success" | "warning" | 
   failed: "danger",
 };
 
-export function KnowledgePanel() {
+export function KnowledgePanel({ refreshKey = 0 }: { refreshKey?: number }) {
   const { status, session } = useAuth();
   const token = session?.access_token ?? null;
 
@@ -68,7 +68,7 @@ export function KnowledgePanel() {
 
   useEffect(() => {
     if (status === "signed_in") loadWorkspaces();
-  }, [status, loadWorkspaces]);
+  }, [status, loadWorkspaces, refreshKey]);
 
   useEffect(() => {
     if (status === "signed_in" && workspaceId) {

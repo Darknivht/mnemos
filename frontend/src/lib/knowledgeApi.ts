@@ -23,6 +23,8 @@ export class KnowledgeApi {
       method: "POST",
       body: { title, content },
       authToken: this.token,
+      // Ingestion embeds locally; the first call loads the model (cold start).
+      timeoutMs: 120_000,
     });
   }
 

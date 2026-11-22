@@ -35,6 +35,7 @@ export default function WorkspacePage() {
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
   const [selectedWorkspace, setSelectedWorkspace] = useState("");
+  const [panelRefresh, setPanelRefresh] = useState(0);
 
   const token = session?.access_token ?? null;
 
@@ -65,6 +66,7 @@ export default function WorkspacePage() {
       setName("");
       setState(loading);
       load();
+      setPanelRefresh((k) => k + 1);
     } catch (err) {
       setCreateError(err instanceof Error ? err.message : "Could not create workspace.");
     } finally {
@@ -155,7 +157,7 @@ export default function WorkspacePage() {
 
         <section aria-labelledby="knowledge-heading">
           <h2 id="knowledge-heading">Documents & notes</h2>
-          <KnowledgePanel />
+          <KnowledgePanel refreshKey={panelRefresh} />
         </section>
 
         {status === "signed_in" && token && selectedWorkspace && (
