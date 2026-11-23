@@ -223,6 +223,26 @@ class TestVerification:
         assert claims[0].verdict == "supported"
         assert not failed and conflicts == []
 
+    def test_fr_062_verification_usage_recorded(self) -> None:
+        """FR-062: the verification model call exposes identity/usage for tracing."""
+        service = self._service([{"claim_id": "c1", "verdict": "supported", "reason": "stated"}])
+        service.verify(
+            [GeneratedClaim(claim_id="c1", claim_text="Deadline is Friday.", evidence_ids=["ev1"])],
+            WS,
+        )
+        assert service.last_model_id == "test/model"
+        assert service.last_usage is not None
+        assert service.last_duration_ms is not None
+
+    def test_fr_062_no_call_no_usage(self) -> None:
+        """FR-062: when evidence is unresolvable no call happens and usage stays None."""
+        adapter = FakeAdapter("unused")
+        service = VerificationService(adapter, FakeKnowledge({}))  # type: ignore[arg-type]
+        service.verify([GeneratedClaim(claim_id="c1", claim_text="x", evidence_ids=["ghost"])], WS)
+        assert service.last_model_id is None
+        assert service.last_usage is None
+        assert service.last_duration_ms is None
+
     def test_contradicted_claim(self) -> None:
         service = self._service(
             [{"claim_id": "c1", "verdict": "contradicted", "reason": "opposite"}]

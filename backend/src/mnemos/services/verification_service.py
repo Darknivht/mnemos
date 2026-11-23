@@ -25,7 +25,7 @@ from mnemos.contracts.generation import (
     VerifiedClaim,
 )
 from mnemos.db.knowledge_repository import KnowledgeRepository
-from mnemos.integrations.openrouter import InvalidModelOutput, OpenRouterAdapter
+from mnemos.integrations.openrouter import InvalidModelOutput, ModelUsage, OpenRouterAdapter
 from mnemos.logging import get_logger
 
 _logger = get_logger("mnemos.verification")
@@ -53,6 +53,11 @@ class VerificationService:
         self._adapter = adapter
         self._knowledge = knowledge
         self._model_override = model_override
+        # FR-062: the verification call is a model call; its identity/usage must
+        # be recordable by the orchestrator's trace like any other step.
+        self.last_model_id: str | None = None
+        self.last_usage: ModelUsage | None = None
+        self.last_duration_ms: int | None = None
 
     def verify(
         self, claims: list[GeneratedClaim], workspace_id: str
@@ -66,6 +71,9 @@ class VerificationService:
         resolved: dict[str, str] = {}
         valid_claims: list[GeneratedClaim] = []
         failed_claims: list[VerifiedClaim] = []
+        self.last_model_id = None
+        self.last_usage = None
+        self.last_duration_ms = None
 
         for claim in claims:
             valid_ids: list[str] = []
@@ -128,6 +136,9 @@ class VerificationService:
                 json_schema=VERIFICATION_SCHEMA,
             )
             output = self._parse(result.content)
+            self.last_model_id = result.model_id
+            self.last_usage = result.usage
+            self.last_duration_ms = result.duration_ms
         except (InvalidModelOutput, Exception) as exc:
             # FR-042: inability to verify is explicit, never "supported".
             _logger.warning("Verification call failed: %s", type(exc).__name__)

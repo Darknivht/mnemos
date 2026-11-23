@@ -264,6 +264,13 @@ class Orchestrator:
             "verification",
             "claim_support",
             "error" if failed else "ok",
+            model_id=self._verification.last_model_id,
+            usage=(
+                self._verification.last_usage.__dict__
+                if self._verification.last_usage is not None
+                else None
+            ),
+            duration_ms=self._verification.last_duration_ms,
             outputs_ref={
                 "verdicts": {c.claim_id: c.verdict for c in verified},
                 "conflict_count": len(conflicts),
