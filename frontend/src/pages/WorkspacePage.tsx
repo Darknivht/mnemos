@@ -78,7 +78,7 @@ export default function WorkspacePage() {
     <>
       <PageHeader
         title="Knowledge Workspace"
-        description="Your documents, notes and knowledge entries will live here, scoped to a workspace. Ingestion, search and revision features arrive in later phases."
+        description="Your documents, notes and knowledge entries live here, scoped to a workspace. Upload or write a note to ingest it; search and revision tools work on everything you store."
       />
 
       <div className={styles.sections}>
@@ -133,7 +133,7 @@ export default function WorkspacePage() {
               {state.kind === "ready" && state.data.length === 0 && (
                 <EmptyState
                   title="No workspaces yet"
-                  description="Create your first workspace above. Documents and notes will be added to it in the ingestion phase."
+                  description="Create your first workspace above, then upload documents or write notes into it."
                 />
               )}
               {state.kind === "ready" && state.data.length > 0 && (
@@ -146,7 +146,7 @@ export default function WorkspacePage() {
                           Created {new Date(workspace.created_at).toLocaleDateString()}
                         </span>
                       </div>
-                      <Badge tone="neutral">empty — ingestion pending</Badge>
+                      <Badge tone="neutral">private workspace</Badge>
                     </li>
                   ))}
                 </ul>
