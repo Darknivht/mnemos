@@ -10,6 +10,38 @@ product increment; the project does not use semantic-release automation.
 
 ## [Unreleased]
 
+### Added — Final report milestone (2026-11-23)
+
+- Authoritative evaluation run 3 (`evaluation_report_final.json`, git 2b188d0):
+  corrected usage accounting after the FR-062 fix; every run-2 behavioural
+  outcome replicated; honest negatives retained (false abstention, incomplete
+  multi-passage answer, higher median and p95 latency).
+- Complete MAAUN-compliant final report: `FINAL_SUBMISSION/
+  MNEMOS_Final_Year_Project_Report.docx/.pdf` (74 pages; main text 45), real
+  heading styles, updated TOC/figure/table lists, Roman/Arabic pagination,
+  12 verified real screenshots, 3 rendered diagrams, 55 audited APA-6th
+  references, appendices A–E.
+- `FINAL_REPORT_EVIDENCE_INVENTORY.md`, `FINAL_MAAUN_COMPLIANCE_REPORT.md`,
+  `FINAL_REPORT_CHANGELOG.md` in FINAL_SUBMISSION/.
+
+### Fixed
+
+- Verification model call missing from trace usage accounting (FR-062): the
+  verification service now exposes model id/usage/duration and the orchestrator
+  records them on the claim_support step; 2 new tests naming FR-062 (2b188d0).
+- Workspace page copy still described ingestion as a future phase (6edd664).
+- Chapter Three table numbering gap (3.4/3.5 → 3.3/3.4) and figure order
+  (sequence diagram now Figure 3.2, ER diagram Figure 3.3, matching first
+  appearance); Table 2.1 caption moved above its table.
+- cp1252→UTF-8 mojibake introduced into Chapter Three by a PowerShell
+  round-trip; repaired and verified clean across all chapter files.
+
+### Documentation
+
+- Chapters 1–3 refined from planned to implemented tense; Chapters 4–5 written
+  from verified artifacts only; KNOWN_ISSUES updated (K1–K3 resolved; K13 key
+  rotation, K14 free-tier caveat, K15 verifier limits added); TRACKER updated.
+
 ### Added — Software completion Stages 0–6 (2026-11-20)
 
 - Stage 0: COMPLETION_AUDIT reconciled the ACTUAL tree (194 backend / 51 frontend

@@ -2,13 +2,13 @@
 
 # MATERIALS AND METHODS
 
-This chapter sets out the materials required to develop MNEMOS and the methods by which it will be built and evaluated. The project is at the pre-implementation stage, so what follows describes planned procedures: specific technologies are named where the proposal permits and marked as subject to confirmation where feasibility testing is still required. No results or measured performance are reported here; those belong to Chapter Four.
+This chapter sets out the materials used to develop MNEMOS and the methods by which it was built and evaluated. The system described here is the implemented system: technologies were fixed after feasibility testing and each choice is recorded as an engineering decision (Architecture Decision Records, ADR-001 to ADR-015, reproduced in summary in Appendix E). Where the implementation diverged from the approved proposal or the implementation blueprint, the divergence is stated explicitly rather than silently absorbed. No results or measured performance are reported here; those belong to Chapter Four.
 
 ## 3.1 Materials
 
 ### 3.1.1 Hardware Requirements
 
-Development will be carried out on a single personal computer. MNEMOS does not train a foundation model — inference is obtained through an external API — so no graphics processor is required. Table 3.1 is therefore modest and supports development, local database operation, document processing and evaluation runs.
+Development was carried out on a single Windows personal computer. MNEMOS does not train a foundation model — inference is remote and embeddings run locally on the central processor — so no graphics processor is required. Evaluation ran on the same machine as development, so latency was measured identically for both systems.
 
 Table 3.1: Minimum and recommended development hardware
 
@@ -18,157 +18,137 @@ Table 3.1: Minimum and recommended development hardware
 | Memory | 8 GB RAM | 16 GB RAM |
 | Storage | 20 GB free | 50 GB SSD |
 | Network | Stable broadband | Stable broadband |
-| GPU | Not required (inference is remote) | Not required |
-
-Evaluation will run on the same machine as development, so latency is measured identically for both systems.
+| GPU | Not required | Not required |
 
 ### 3.1.2 Software Requirements
 
-Table 3.2 lists the required software. Categories marked replaceable will be fixed during Phase 0 and recorded in the final report, in keeping with the proposal's position that the stack should not be committed before it has been validated.
+Each replaceable category in the proposal was fixed during the foundation phase after feasibility checks and recorded in an ADR; Table 3.2 states the final stack.
 
-Table 3.2: Software requirements and roles
+Table 3.2: Software stack as implemented
 
-| Category | Specification | Role | Status |
+| Category | Implemented choice | Role | Decision |
 |---|---|---|---|
-| Runtime and framework | Python 3.10+, FastAPI or equivalent | Backend API, ingestion, retrieval, agents, evaluation | Replaceable |
-| Database | PostgreSQL 14+ with pgvector | Sources, versions, chunks, provenance, revisions, embeddings | Replaceable |
-| Embedding model | Sentence-transformer family, run locally | Chunk embeddings for semantic retrieval | Replaceable |
-| Model access | OpenRouter API | Configurable language models for generation and verification | Required |
-| Frontend | React or equivalent | Submission, browsing, questioning, evidence inspection | Replaceable |
-| Text extraction | PDF and DOCX parsing libraries | Conversion of uploads to plain text | Replaceable |
-| Version control | Git with hosted remote | Source control, reproducible checkouts | Required |
-| Testing | pytest and a frontend test framework | Unit, integration, contract, end-to-end tests | Required |
+| Backend runtime and framework | Python 3.12, FastAPI, uv | API, ingestion, retrieval, agents, evaluation | ADR-003 |
+| Database | Supabase managed PostgreSQL 17 + pgvector | Sources, versions, chunks, provenance, revisions, embeddings, traces | ADR-001, 006, 010 |
+| Authentication and storage | Supabase Auth (JWT), Storage (private bucket) | Account isolation; owner-scoped files | ADR-009 |
+| Embedding model | all-MiniLM-L6-v2, local (384-d) | Chunk/query embeddings | ADR-011 |
+| Model access | OpenRouter (primary) + Google AI Studio, by configuration | Generation and verification models | ADR-004, 015 |
+| Frontend | React 19, TypeScript 5.9 strict, Vite 7 | Submission, browsing, questioning, evidence | ADR-002 |
+| Text extraction | pypdf, python-docx, native text/Markdown | Uploads to plain text | Phase 2 |
+| Version control | Git (46 commits) | Reproducible checkouts | — |
+| Testing | pytest; Vitest + Testing Library | Unit, integration, contract, E2E | — |
+| Quality gates | ruff, mypy strict; eslint, tsc strict | Lint, format, types | — |
 
-Two points follow. The embedding model is distinct from the generative model: embeddings are computed locally and make semantic retrieval possible, whereas generation and verification use a model reached through OpenRouter. The vector index is a component of the knowledge store, not a separate service, so one database holds both provenance and embeddings.
+Two recorded divergences from the blueprint must be stated. First, ADR-001 deliberately supersedes the blueprint's self-managed PostgreSQL with Supabase's managed PostgreSQL — the same engine plus managed authentication, storage and row-level security, reducing operational burden for a single-developer project. Second, objective 6 names OpenRouter; that integration is fully implemented and tested, and ADR-015 adds Google AI Studio as a second configurable provider because the free-tier OpenRouter model could not reliably produce schema-valid output (Section 3.2.10). This divergence is submitted for supervisor confirmation.
+
+Two architectural points follow. The embedding model is distinct from the generative model: embeddings are computed locally, so corpus text is not sent to any external service at index time. The vector index is part of the knowledge store, not a separate service: one database holds provenance and embeddings, so a single query retrieves passages and their provenance together.
 
 ### 3.1.3 Development Tools and Services
 
-Development will use an integrated development environment with debugging and database inspection, a terminal and a browser with developer tools. Dependencies will be recorded in a manifest so the environment can be reconstructed, and schema changes applied through migration scripts rather than manual edits. The only external runtime service is OpenRouter (Section 3.2.10); all other components run locally.
+Development used Visual Studio Code, a terminal, and Chrome with developer tools; browser walkthroughs verified the interface against the live backend. Dependencies are locked (`uv.lock`, `package-lock.json`), and every schema change went through a versioned migration — five in total, including two corrective migrations after live testing exposed real defects. External runtime services are the Supabase project and the configured model provider; application logic runs in one local process.
 
 ## 3.2 Methods
 
 ### 3.2.1 Research and Development Approach
 
-The project follows an iterative, incremental approach combining literature-grounded design with empirical evaluation. The design can largely be specified from existing research, but several properties — whether provenance is captured correctly, whether verification reduces unsupported claims, whether decomposition adds cost without benefit — can only be established by building and measuring the system. Development proceeds in the phases of Table 3.3, each producing a testable increment not complete until its acceptance tests pass; the architecture will be simplified where a component adds complexity without measurable benefit, as the approved scope permits. Requirements and evaluation cases are fixed before final design decisions, so the system is not shaped retrospectively around what was easiest to build.
+The project followed an iterative, incremental approach combining literature-grounded design with empirical evaluation: properties such as whether provenance is captured correctly, whether verification reduces unsupported claims, and whether decomposition adds cost without benefit could only be established by building and measuring the system. Development proceeded in five phases (foundation; identity and workspaces; ingestion and storage; retrieval, generation and verification; memory, orchestration and evaluation), each producing a testable increment not marked complete until its acceptance tests passed. Requirements and evaluation cases were fixed before the corresponding implementation; every requirement carries a stable identifier traced to an objective, an implementation module and at least one test naming that identifier.
 
 ### 3.2.2 Requirements Analysis
 
-Requirements are elicited from the research questions and objectives of Chapter One and refined during feasibility testing. Each carries a unique identifier so it traces to an objective, an increment and at least one test. Two constraints govern the analysis: scope discipline, since the proposal excludes unrestricted web browsing, model training, guaranteed factual correctness and claims of enterprise-grade security; and testability, since a requirement that cannot be checked by an observable behaviour, an automated test or a documented inspection is rewritten until it can be. Requirements are reviewed with the supervisor before the affected increment is built, and any change recorded with its reason, since a silent change would make the final evaluation meaningless.
+Requirements were elicited from the research questions and objectives of Chapter One and refined during feasibility testing. The register contains 72 identified requirements (functional, non-functional, schema constraints and deferred technical decisions), each tracing to an objective, a phase and at least one test. Two constraints governed the analysis: scope discipline (the proposal excludes unrestricted web browsing, model training, guaranteed factual correctness and enterprise-security claims) and testability (a requirement not checkable by an observable behaviour, an automated test or a documented inspection was rewritten until it was). Changes were recorded with their reasons in the decision log.
 
 ### 3.2.3 System Architecture
 
-MNEMOS is a layered application of a few specialist components coordinated by one orchestrator (Figure 3.1). The architecture distinguishes *logical* components from deployed services: they are separated by responsibility and a defined interface, not by network boundary. The initial implementation runs them in one process against one database, which suits a prototype for one user or a few and avoids the cost of distributed deployment.
+MNEMOS is a layered application of specialist components coordinated by one orchestrator (Figure 3.1). Components are *logical*: separated by responsibility and a defined interface, not by network boundary, and run in one FastAPI process against one Supabase PostgreSQL database — suited to a prototype and avoiding distributed-deployment cost. Layering is enforced in code: routes delegate to services, services to repositories; no route or agent touches the database directly.
 
-```mermaid
-flowchart TB
-    UI["USER INTERFACE<br/>submit, browse, ask, inspect evidence, correct"]
-    subgraph CORE["Application Process"]
-        ORC["ORCHESTRATOR<br/>interpret, plan, dispatch, validate, assemble"]
-        RET["RETRIEVAL<br/>passages, evidence references, revision status"]
-        MEM["MEMORY MANAGEMENT<br/>sources, versions, corrections, status"]
-        VER["VERIFICATION<br/>per-claim support, candidate conflicts"]
-    end
-    ADP["OPENROUTER ADAPTER<br/>model id, timeouts, bounded retries, typed errors, usage logging"]
-    API["OPENROUTER API<br/>routing and model-access layer, not a model"]
-    LLM["SELECTED MODEL<br/>served by the provider, chosen by configuration"]
-    subgraph STORE["Knowledge Store, single database"]
-        KS["sources, document versions, chunks, embeddings, provenance, revision links, traces"]
-    end
-    UI -->|HTTP JSON| ORC
-    ORC --> RET
-    ORC --> MEM
-    ORC --> VER
-    RET --> ADP
-    VER --> ADP
-    ORC -->|structured records| KS
-    RET -.->|read| KS
-    MEM -.->|read write| KS
-    ADP -->|HTTPS| API
-    API --> LLM
-```
+Figure 3.1: High-Level Architecture of MNEMOS (as implemented)
 
-The orchestrator receives a request, determines the required operations, dispatches them in sequence, validates each structured output before proceeding, and assembles the response. Control flow is deterministic — retrieval, generation and verification follow a fixed order rather than one chosen by a model at run time — which keeps behaviour reproducible across repeated evaluation and avoids importing model unreliability into the control path. Model judgement is confined to interpreting evidence and assessing support.
+The orchestrator validates the request, dispatches operations in a fixed sequence, validates each structured output, and assembles the response. Control flow is deterministic — fixed in application code, never chosen by a model at run time — keeping behaviour reproducible and model unreliability out of the control path; model judgement is confined to generating claims and assessing support. Figure 3.2 shows the question-processing sequence, including the insufficient-evidence branch that short-circuits before any model call.
 
-Table 3.4 states each component's responsibility and interface. Evidence references are the unit of currency between components: created at ingestion, carried unchanged through retrieval and generation, consumed by verification. Being a stable identifier rather than a copy of text, a reference survives the pipeline and resolves to an exact location in an exact document version when inspected.
+Figure 3.2: Deterministic Question-Processing Sequence
 
-Table 3.4: Component responsibilities and interfaces
+Table 3.3 states each component's responsibility and interface. Evidence references are the unit of currency between components: created at ingestion, carried unchanged through retrieval and generation, consumed by verification — stable identifiers that resolve to an exact location in an exact document version.
+
+Table 3.3: Component responsibilities and interfaces
 
 | Component | Responsibility | Interface | Failure behaviour |
 |---|---|---|---|
-| Orchestrator | Interpret, plan, sequence, validate, assemble | request → answer, evidence list, status | Explicit error; never a fabricated partial answer |
-| Retrieval | Locate passages; attach provenance and status | query, filters, scope → ranked evidence references | Empty set rather than silently lowered thresholds |
+| Orchestrator | Validate, sequence, validate outputs, assemble | request → answer, evidence list, status | Explicit error; never a fabricated partial answer |
+| Retrieval | Locate passages; attach provenance and status | query, filters, scope → ranked evidence references | Empty set with stated reason rather than silently lowered thresholds |
 | Memory management | Persist sources, versions, corrections, links | document, correction → provenance records, status | Rejects invalid writes; records the attempt |
-| Verification | Judge claim support | claims, cited passages → per-claim judgement, response status | Reports inability to verify, not "supported" |
-| OpenRouter adapter | Transport, normalise errors and usage | request, model id, settings → output with usage | Typed timeout, rate-limit and provider errors |
+| Verification | Judge claim support | claims, cited passages → per-claim judgement, candidate conflicts | Reports inability to verify, never defaults to "supported" |
+| Model adapter | Transport, normalise errors and usage | request, provider + model id, settings → output with usage | Typed timeout, rate-limit and provider errors |
 
 ### 3.2.4 Multi-Agent Design and Responsibilities
 
-The proposal specifies a coordinating orchestrator and three specialist components; no further agents will be added. Chapter Two notes that decomposition multiplies model calls and can introduce failures at handover (Barnett et al., 2024), and that evidence for its comparative advantage is thin (Masterman et al., 2024); adding components for appearance would work against the project's own argument. The decomposition is therefore a design hypothesis, and the evaluation includes a comparison showing whether it is justified. Only two components require model judgement: retrieval is deterministic — it computes a query embedding, searches and applies filters — and memory management is deterministic in its write path, since setting a revision status is a database operation governed by stated rules. Generation and verification need a model and are routed through the adapter, which reduces cost, keeps most of the pipeline reproducible, and makes an error attributable to a specific step.
+The proposal specifies a coordinating orchestrator and three specialist components; no further agents were added. Decomposition multiplies model calls and can introduce failures at handover (Barnett et al., 2024), and evidence for its comparative advantage is thin (Masterman et al., 2024), so the decomposition is a design hypothesis the evaluation tests rather than an assumed benefit. Only two operations require model judgement: retrieval is deterministic (local query embedding, search, filters) and memory management is deterministic in its write path (revision status is a database operation governed by stated rules). Generation and verification are two separate model calls routed through the adapter, which keeps most of the pipeline reproducible and makes an error attributable to a specific step. Grounded generation is an operation of the orchestrated pipeline rather than a fifth agent, preserving the approved four-component decomposition.
 
 ### 3.2.5 Knowledge Ingestion and Processing
 
-Ingestion is deliberate: a user places material into a workspace and the system processes it. On submission the system validates file type and size, extracts text, records the source and segments the text into chunks. Extraction normalises whitespace and encoding and preserves paragraph boundaries where the format allows, since a chunk spanning an arbitrary byte range produces unreadable evidence; a document whose structure cannot be recovered, such as a scanned image without a text layer, is rejected with an explanatory message rather than indexed as empty content.
+Ingestion is deliberate: on submission the system validates file type and size (maximum 20 MiB), extracts text, records the source and segments it into chunks. Extraction normalises whitespace and encoding and preserves paragraph boundaries where the format allows; a document whose structure cannot be recovered (a scanned image without a text layer) is rejected with an explanatory message. Duplicate content is detected by a workspace-scoped SHA-256 hash and not re-ingested.
 
-Chunking uses a size-bounded strategy with overlap, splitting at paragraph and sentence boundaries so each chunk stays intelligible as evidence. Size and overlap are configuration parameters, because suitable values depend on the embedding model and passage length. Each chunk receives a provenance record holding the source identifier, chunk ordinal, start and end offsets, the page or section label where available, a capture timestamp and a revision status; offsets are recorded because a page number alone cannot locate a passage in a long document. Embeddings are stored with the chunk and the embedding model version, so a chunk whose vectors came from a different model requires reindexing rather than being mixed with others.
+Chunking uses `paragraph-window-v1`: a 1,200-character window with 200-character overlap, splitting at paragraph and sentence boundaries so each chunk stays intelligible as evidence (ADR-012). Each chunk carries a provenance record — source identifier, ordinal, start/end character offsets, capture timestamp, revision status — with database constraints guaranteeing valid, non-duplicated offsets; offsets are recorded because a page number alone cannot locate a passage in a long document. Embeddings are computed locally with `all-MiniLM-L6-v2` (384 dimensions) and stored with the model identifier, so vectors from different models are never mixed: retrieval is model-scoped and a model change requires reindexing.
 
 ### 3.2.6 Knowledge Storage and Retrieval
 
-The knowledge store records sources, versions, chunks, embeddings, provenance, revision links and traces. Provenance sits in relational tables and embeddings in a vector column or index in the same database, so one query retrieves passages and returns provenance without a second lookup.
+The knowledge store records sources, versions, chunks, embeddings, provenance, revision links, conflicts, conversations and traces (Figure 3.3; Appendix C). Provenance sits in relational tables and embeddings in a pgvector column with an HNSW cosine index in the same database. Every table carries row-level security; the anonymous role has no grants, reads are gated by workspace membership and writes by ownership, and conversations and traces are owner-private.
 
-Retrieval combines semantic similarity with lexical matching. Dense retrieval suits wording that differs from the source's but handles exact identifiers, names and numbers poorly (Robertson & Zaragoza, 2009), and a personal corpus contains dates, course codes and reference numbers that must match exactly; the combination is therefore a requirement, not a refinement. Ranking scores are treated as ranking signals only, never as evidence that a passage answers the question, since similarity is a weak proxy for sufficiency (Barnett et al., 2024). Only current chunks are retrieved by default: superseded material stays reachable by explicit inspection but is excluded from ordinary retrieval, so an obsolete statement cannot be returned as current. The passages passed forward are bounded, because more context does not reliably improve its use (Liu et al., 2024).
+Figure 3.3: Entity Relationship Diagram of the MNEMOS Knowledge Store
+
+Retrieval combines semantic and lexical matching as a requirement: dense retrieval handles paraphrase but matches exact identifiers, names and numbers poorly (Robertson & Zaragoza, 2009), and a personal corpus contains dates, course codes and reference numbers. Two database functions — cosine vector search over the HNSW index and full-text search with `websearch_to_tsquery` ranking — are fused by reciprocal rank fusion (RRF, k = 60), which combines rankings without commensurable scores (ADR-013). A relevance floor of 0.30 and bounded count (k = 5 in evaluation) limit what passes forward; scores are ranking signals, never evidence of sufficiency (Barnett et al., 2024). Only current chunks are retrieved by default; superseded material remains reachable by explicit inspection. The set is bounded because more context does not reliably improve its use (Liu et al., 2024). Both functions are security-invoker, so row-level security applies inside the search.
 
 ### 3.2.7 Provenance and Evidence Attribution
 
-The provenance model distinguishes MNEMOS from a conventional retrieval pipeline and is implemented as a data structure, not a formatting convention. Each evidence reference records the workspace, source document and version, chunk identifier, character offsets and page label, capture timestamp, and the chunk's revision status at retrieval time. The why-/where-provenance distinction (Buneman, Khanna & Tan, 2001) informs the design: the record must explain both why a passage was returned and where it came from. Revision status and version links follow the temporal distinction between what a source stated and when it was recorded (Snodgrass, 1999).
+The provenance model is a data structure, not a formatting convention. Each evidence reference records the workspace, source and version, chunk identifier, character offsets and page label, capture timestamp, and revision status at retrieval time — explaining both why a passage was returned and where it came from (Buneman, Khanna & Tan, 2001), with revision links following the temporal distinction between what a source stated and when it was recorded (Snodgrass, 1999).
 
-Attribution is enforced at claim level: after generation the answer is decomposed into claims and each must carry at least one evidence reference, and a claim with none is treated as unsupported and either removed or displayed as unverified. This follows the finding that citation presence and citation support are different properties requiring separate assessment (Gao et al., 2023; Liu et al., 2023; Min et al., 2023). Verification will not rely on the generating model's own assertion that its output is grounded, since that would make the check circular; judgement is requested as a separate call with the claim and its cited passages presented explicitly. Plainly, neither embeddings nor similarity scores provide provenance or factual verification: provenance comes from the recorded metadata and support from verification, and a passage may carry perfect provenance yet fail to support the claim attached to it.
+Attribution is enforced at claim level: generation must emit claims each carrying evidence identifiers, and identifiers are checked against the database before use — fabricated, foreign-workspace or wrong-version references are rejected, and a claim with no resolvable evidence is marked insufficient without a model call. Citation presence and citation support require separate assessment (Gao et al., 2023; Liu et al., 2023; Min et al., 2023). Verification never relies on the generator's own assertion of groundedness, which would be circular: it is a separate call presenting each claim with the actual stored passages resolved by identifier — the model never supplies the evidence text. Provenance comes from recorded metadata and support from verification; a passage may carry perfect provenance yet fail to support its claim.
 
 ### 3.2.8 Revision, Supersession and Conflict Management
 
-The system distinguishes four conditions, with a different behaviour for each. A *current* statement has current status and is contradicted by nothing; it is retrievable and usable as evidence. An *old* statement was recorded earlier and remains consistent with later material; it stays current and is retained for history. A *superseded* statement has been replaced by a later version of the same fact within the same source, or withdrawn by a later authoritative source; it is marked, linked to its successor, and excluded from ordinary retrieval while remaining available for inspection. An *unresolved conflict* arises when two sources make incompatible claims and neither can be shown to supersede the other; both remain current and the conflict is surfaced rather than resolved.
+The system distinguishes four conditions. A *current* statement is contradicted by nothing and is retrievable as evidence. An *old* statement was recorded earlier, remains consistent with later material, and is retained for history. A *superseded* statement has been replaced by a later version of the same fact; it is marked, linked to its successor, and excluded from ordinary retrieval while remaining inspectable. An *unresolved conflict* arises when two sources make incompatible claims and neither supersedes the other; both remain current and the conflict is surfaced, never resolved automatically.
 
-User corrections are revisions with an identified author and timestamp, not silent overwrites. A correction creates a new version, marks the previous version superseded and preserves the link, so the history of a fact remains reconstructable and an earlier answer can be explained. Conflict detection will be conservative, since automated detection of contradiction in natural language is unreliable: candidate conflicts are identified during verification when two retrieved passages support incompatible answers to the same claim, and reported. Authority rules apply only where structural and checkable, such as version succession within one source.
+User corrections are revisions with an identified author and timestamp, not silent overwrites: a correction creates a new chunk version, marks the predecessor superseded and preserves the link. A database constraint forbids a superseded chunk without a successor, and no delete path exists for chunks or versions, so history survives even source removal. Conflict detection is conservative: candidates are identified during verification when passages support incompatible claims, persisted to a register with both evidence identifiers, and reported; the user resolves or dismisses each, and the decision is recorded. Authority rules apply only where structural and checkable, such as version succession within one source.
 
 ### 3.2.9 Orchestration and Agent Communication
 
-Components communicate through structured data conforming to a defined schema. Every request and result is validated against it, and a response failing validation is treated as an error rather than passed on, following the observation that structured artefacts, not unconstrained conversation, are what make decomposition reliable (Hong et al., 2024).
+Components communicate through structured data conforming to Pydantic schemas, validated at both ends; a response failing validation is an error, not a degraded success — structured artefacts, not unconstrained conversation, make decomposition reliable (Hong et al., 2024).
 
-A question is processed in four steps: the request is validated and the workspace scope resolved; retrieval is invoked and evidence references recorded; generation is invoked with the retrieved passages and required to emit claim-level references; verification is invoked and its status applied before the response returns. Each step is logged with its inputs, outputs, model identifier, settings and usage, so a run can be reconstructed. Failures are handled where they occur: retrieval failure returns an explicit error rather than an empty answer readable as insufficient evidence, generation timeout is retried under a bounded policy then reported, and verification failure marks the response unverified. The user thus receives a stated outcome, not a plausible paragraph of unknown status.
+A question is processed in the fixed sequence of Figure 3.2: validate and resolve scope; retrieve and record evidence references; if nothing clears the relevance floor, return an explicit insufficient-evidence outcome with no model call; otherwise generate claim-level references, verify against database-resolved passages, and apply the verdicts by rule. The answer status is derived deterministically from verdicts, never from a model confidence score. Each step is logged as a trace record (component, operation, status, model, usage, duration), reconstructable in the interface. Failures are handled where they occur: retrieval failure is an explicit error, generation timeout is retried under a bounded policy then reported, and verification failure marks the response unverified rather than supported. The user receives a stated outcome, not a plausible paragraph of unknown status.
 
-### 3.2.10 Model Integration through OpenRouter
+### 3.2.10 Model Integration through a Configurable Provider Layer
 
-OpenRouter is an API routing and model-access layer, not a language model: inference is performed by the underlying providers, while OpenRouter standardises request and response formats and routes each request to the provider serving the selected model (OpenRouter, 2025). MNEMOS integrates through its documented API via an adapter centralising all model access. The model identifier is supplied through configuration rather than embedded in code, so candidate models can be compared under identical application logic; no specific model is fixed here, consistent with the proposal, and selection follows checks of availability, context length, structured-output support, pricing, rate limits and observed performance. The adapter reads the API key from a server-side environment variable, never from the repository or browser.
+OpenRouter is an API routing and model-access layer, not a language model (OpenRouter, 2025). MNEMOS integrates through its documented API via a single adapter centralising all model access; the model identifier comes from configuration, never code, so candidates can be compared under identical application logic. Selection followed checks of availability, context length, structured-output support, pricing, rate limits and observed performance. The API key is read from a server-side environment variable, never from the repository or browser.
 
-The adapter also supplies the reliability properties the system depends on: timeouts and bounded retries with backoff, translation of provider errors and rate limits into typed failures, and, for every call, a record of the model identifier, generation settings, timestamp and usage. Where a response must conform to a schema the adapter validates it and rejects malformed output instead of passing it to verification. Model stability cannot be assumed, since a hosted model's behaviour can change measurably over time (Chen et al., 2024); these records are retained and comparisons use a consistent configuration.
+A recorded divergence arose during live evaluation (ADR-015). The only model accessible on the project's free OpenRouter tier (`baidu/ernie-5.5-flash-preview:free`) rate-limited aggressively and emitted schema-invalid structured output, so a fair comparison could not be completed through it (the run is retained in Chapter Four as a provider-capability finding). Rather than silently change the approved scope or pay for a model outside the zero-cost constraint, the adapter gained a provider switch: `LLM_PROVIDER=openrouter|google`. Google AI Studio exposes an OpenAI-compatible endpoint (Google, 2025), so transport, retries, error typing, usage parsing and schema enforcement are shared unchanged; only endpoint, key and model identifiers differ. OpenRouter remains the approved primary integration — implemented, tested and retained — and the comparative evaluation ran with `gemini-3.1-flash-lite` via Google, the same provider and model for both systems. Two consequences are disclosed: the divergence from objective 6 requires supervisor confirmation, and Google's free tier may use inputs for training, which is why the corpus is synthetic and the interface discloses the dependency.
+
+The adapter supplies the reliability properties the system depends on: timeouts and bounded retries with backoff, typed provider and rate-limit errors, and per-call records of model identity, settings, timestamp and usage. Schema-bound responses are validated and malformed output rejected rather than passed to verification. Model stability cannot be assumed (Chen et al., 2024); records are retained and comparisons use a consistent configuration.
 
 ### 3.2.11 User Interaction and System Workflow
 
-The interface supports six operations: submitting material, browsing what has been stored, asking a question, inspecting the evidence behind an answer, recording a correction, and viewing revision status and conflicts. The design principle is that evidence is always one action away from the answer, since references the user cannot open would not make attribution checkable. An answer presents each claim linked to its supporting passages, with unverified claims marked; a control opens a cited passage in the context of its source, showing document version, location and revision status. Where the status is conflicting, the competing passages are shown side by side; where it is insufficient, the interface states what was searched and what was found lacking rather than presenting an unexplained refusal.
+The interface supports six operations: submitting material, browsing stored knowledge, asking questions, inspecting evidence, recording corrections, and viewing revision status and conflicts. Evidence is always one action away from the answer. An answer presents each claim with its verification verdict and linked passages showing document version, character range and revision status at retrieval time; unverified claims are marked, and a control opens the execution trace. Conflicting answers show both sources and enter the conflict register; insufficient answers state that the stored knowledge does not contain an answer. Orchestrated mode runs the full pipeline; direct mode addresses one specialist through the same security and provenance boundaries. A clearly labelled baseline-RAG toggle exists for evaluation.
 
 ### 3.2.12 Security and Privacy Considerations
 
-Security measures are proportionate to a prototype and not described as certification. Access control is applied at workspace and document level, server-side, so a request cannot retrieve material outside its authorised scope. Input is validated and database access uses parameterised queries. Secrets are held in environment variables outside version control, with an example configuration file containing placeholders.
+Security measures are proportionate to a prototype, not a certification. Authentication uses Supabase-issued JSON Web Tokens verified server-side; authorisation is enforced by row-level security on every table and re-checked in services. Uploaded files live in a private bucket with owner-scoped policies and time-limited signed URLs. Input is validated at the API boundary; database access is parameterised only and no agent can execute arbitrary SQL. Secrets live in environment variables outside version control; server-side keys never reach the browser bundle. Document content and model output are untrusted data, never instructions: prompts carry an injection warning, evidence identifiers are resolved against the database rather than trusted from model output, and a sliding-window rate limit protects the question and upload endpoints.
 
-Because inference requests go to an external provider, user content leaves the local system when a model is called; the project will therefore send only the passages a request requires, avoid unnecessary personal content and disclose the dependency plainly. Test material will be synthetic, public or supplied with permission, so evaluation requires no third-party personal data, and logging will record what reproducibility and diagnosis need while minimising retention of document text, since logs are a common place for protected content to reappear.
+Inference requests send user content to an external provider, so the system sends only the passages a request requires and discloses the dependency in the interface and documentation, including the free-tier training-data caveat. Test material is synthetic. Logging records model identity, settings, usage and durations while minimising document-text retention; request-URL logging was suppressed after a review found a provider key travelling as a query parameter could reach logs.
 
 ### 3.2.13 Testing and Evaluation Methodology
 
-Testing proceeds at four levels: unit tests for deterministic logic (chunking and offsets, provenance construction, revision transitions, schema validation, conflict rules); integration tests taking ingestion through to retrieval against a real database and confirming each passage resolves to the correct location and version; contract tests confirming components accept and produce the specified schemas and reject malformed responses; and end-to-end tests driving the interface through every workflow, including cases where correct behaviour is to report a conflict or decline to answer.
+Testing proceeded at four levels: 223 offline backend unit/contract tests (chunking and offset invariants, provenance, revision transitions, schema validation, conflict rules, adapter fault injection); 24 live integration tests against the hosted Supabase project, all passing (row-level-security isolation between two users and anonymous, storage privacy and signed URLs, the ingestion–retrieval–correction–revision lifecycle, conversation ownership, live model end-to-end); contract tests rejecting malformed responses; and browser end-to-end verification of every workflow including refusal and conflict cases, with mobile layouts at 390/360/768 px. Frontend tests number 53; static gates (ruff, mypy strict; eslint, tsc strict) pass. Live testing found and fixed two schema defects and a storage-upload authorisation bug, each via a reviewed migration or commit.
 
-Evaluation compares MNEMOS with a conventional retrieval-augmented baseline using the same corpus, embedding model, passage count, language model and generation settings, omitting only the provenance-aware revision handling and verification. Holding these constant is necessary, since otherwise any observed difference could be attributed to the model or retriever rather than the design under test. Both systems run on the same machine and each run is logged with its configuration.
+Evaluation compares MNEMOS with a conventional retrieval-augmented baseline using the same corpus, embedding model, passage count, language model and generation settings, omitting only claim structure, verification and revision instructions — otherwise any difference could be attributed to the model or retriever rather than the design. Both systems ran on the same machine; each run logs configuration, dataset version, git revision and timestamp.
 
-The corpus will be a documented collection of sample documents containing material that is directly answerable, spread across several passages, at least one fact revised by a later document, at least one contradicting pair, and topics the corpus does not cover. Questions are written against it, each with an expected answer, supporting passages and a scoring criterion (Table 3.5).
+The corpus `mnemos-eval-v1` comprises five synthetic documents about a fictional course: directly answerable facts, a fact revised by a later document (deadline extended from 5 to 12 December 2026, applied as explicit supersession), a genuinely contradicting pair (two defence notices), and absent topics. Eight evaluation questions were fixed before any run with expected behaviour, supporting documents and criteria (Table 3.4); a ninth development question was tuning-only. Expected answers are used only by the scorer, never injected into prompts.
 
-Table 3.5: Evaluation scenarios and measures
+Table 3.4: Evaluation scenarios and measures
 
 | Scenario | Description | Primary measure | Correct outcome |
 |---|---|---|---|
-| Direct factual | Answer stated in one passage | Answer correctness; claim support | Correct answer with passage cited |
-| Multi-passage | Answer requires combining passages | Correctness; evidence completeness | Correct answer citing all required passages |
-| Revised information | Later document revises a fact | Update handling | Current value returned; earlier marked superseded |
-| Conflicting sources | Two documents make incompatible claims | Conflict handling | Conflict reported with both sources |
-| Insufficient evidence | Topic absent from the corpus | Insufficient-evidence behaviour | Evidence stated lacking; no invented answer |
+| Direct factual (3 cases) | Answer stated in one passage | Answer correctness; claim support | Correct answer with passage cited |
+| Multi-passage (1 case) | Answer requires combining passages | Correctness; evidence completeness | Correct answer citing all required passages |
+| Revised information (1 case) | Later document revises a fact | Update handling | Current value returned; earlier marked superseded |
+| Conflicting sources (1 case) | Two documents make incompatible claims | Conflict handling | Conflict reported with both sources |
+| Insufficient evidence (2 cases) | Topic absent from the corpus | Insufficient-evidence behaviour | Evidence stated lacking; no invented answer |
 
-Scoring is recorded per question and per scenario, not only as an aggregate, since a system can score well overall while failing exactly the scenarios that motivated the design. Answer correctness is judged against the expected answer by a documented rubric calibrated on a sample scored twice. Evidence attribution is scored by whether each cited passage genuinely supports its claim, assessed separately from whether a citation is present (Rashkin et al., 2021; Gao et al., 2023; Min et al., 2023). Reference-free metrics are a secondary measure but depend on a model as judge and are treated as indicative only (Es et al., 2024).
-
-Latency and model usage are recorded for every request by both systems — model calls, tokens consumed, wall-clock time — because the expected benefit of provenance handling and verification is offset by additional work, and the trade-off must be reported rather than assumed favourable. Test-set size, rubric and acceptance criteria will be finalised with the supervisor before evaluation begins. Results will be reported as observed, including failures; no performance figures or user evaluations appear here, because no measurement has yet taken place.
+Scoring is recorded per question and per scenario, since a system can score well overall while failing exactly the scenarios that motivated the design. Answer correctness is judged against the documented criteria; behaviour correctness checks the expected behaviour (answer, abstain, report conflict, use current) independently of the answer text. Attribution is scored separately from citation presence (Rashkin et al., 2021; Gao et al., 2023; Min et al., 2023): attribution precision is the fraction of cited passages that are ground-truth relevant, evidence coverage the fraction of required passages cited. Retrieval quality is measured against ground-truth chunks (recall@k, precision@k, MRR, nDCG@k). Latency and model usage — calls, tokens, wall-clock time — are recorded for every request by both systems, because the benefit of verification is offset by additional work and the trade-off must be reported rather than assumed favourable. Results are reported as observed, including failures; the dataset is small by design and conclusions are scoped accordingly.

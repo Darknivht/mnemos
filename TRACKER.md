@@ -3,9 +3,23 @@
 Persistent status record. Items are marked complete **only** when acceptance criteria are
 verified. Updated at every task boundary.
 
-- **Current phase:** Software completion Stages 0–6 — ✅ offline-verified; live verification BLOCKED on credentials
-- **Current task:** Awaiting Supabase/OpenRouter credentials for live verification + deployment
-- **Last updated:** 2026-11-20
+- **Current phase:** Final documentation milestone — ✅ report built (DOCX + PDF, 74 pp; main text 45 pp); software complete and live-verified
+- **Current task:** Student completion of personal/admin placeholders; supervisor confirmation of ADR-015 divergence; Google key rotation (K13)
+- **Last updated:** 2026-11-23
+
+## Final report milestone — ✅ COMPLETE (2026-11-23)
+- Authoritative evaluation run 3 executed after FR-062 trace fix (`2b188d0`):
+  all run-2 behavioural outcomes replicated; usage now counts the verification
+  call (13 calls, 6711+1411 tokens vs baseline 8 calls, 2033+154).
+- 12 real screenshots captured and verified (no secrets/emails); 3 diagrams
+  rendered from Mermaid source; evidence inventory + MAAUN compliance report
+  written in `FINAL_SUBMISSION/`.
+- Chapters 1–3 refined to implemented tense; Chapters 4–5 written from verified
+  artifacts only; references audited (55 entries, all cited, APA 6th).
+- Report: `FINAL_SUBMISSION/MNEMOS_Final_Year_Project_Report.docx/.pdf` —
+  real heading styles, TOC/figure/table lists updated via Word COM, Roman/Arabic
+  pagination, A4/TNR 12/1.5/justified per guide.
+- Backend suite re-run at final tree: 223 offline passed; frontend 53 passed.
 
 ## Live verification — ✅ COMPLETE (2026-11-22, hosted Supabase project)
 

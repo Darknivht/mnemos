@@ -46,6 +46,9 @@ desktop.ini
 .tmp/
 *.log
 
+# --- Final submission deliverables (generated report + screenshots; kept on disk, untracked) ---
+/FINAL_SUBMISSION/
+
 # --- Pre-existing academic artifacts (not application source; kept on disk, untracked) ---
 # One-off document-building scripts and their outputs from the proposal/chapters work.
 # The authoritative documents (proposal.txt, chapters/*.md, MNEMOS/*.md, guide) ARE tracked.
