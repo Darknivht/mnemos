@@ -99,7 +99,7 @@ docs/SUPABASE.md §8a, docs/EVALUATION_PROTOCOL.md.
 |---|---|---|
 | 2A schema + provenance | ✅ migration written/reviewed; docs complete | ⚠️ not applied (no creds/Docker); constraint logic unit-tested |
 | 2B ingestion pipeline | ✅ upload/notes/extraction/status/lifecycle + API + UI | 16 service tests + 10 extraction tests pass (real PDF/DOCX fixtures); 8 integration tests written, skip |
-| 2C chunking + embeddings | ✅ deterministic chunker, local 384-d embedder verified | 12 chunking tests + 4 real-model slow tests pass; vector storage pending stack |
+| 2C chunking + embeddings | ✅ deterministic chunker, local 384-d embedder verified (ONNX runtime, ADR-016) | 12 chunking tests + 4 real-model slow tests pass; vector storage pending stack |
 
 Phase 2 integration audit: offline suite 100 passed + 4 slow passed; ruff/mypy clean;
 frontend 39 passed, build clean. **Remote/local DB execution remains unverified**

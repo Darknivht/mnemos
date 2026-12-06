@@ -17,11 +17,12 @@ divergences to be recorded, not tolerated silently).
 | [ADR-008](docs/adr/ADR-008-design-system-foundation.md) | 2026-11-19 | CSS Modules + design tokens; light/dark/system themes; documented breakpoint contract | Accepted | No — new foundation decision |
 | [ADR-009](docs/adr/ADR-009-supabase-access-auth.md) | 2026-11-19 | supabase-py PostgREST access with user JWT (RLS everywhere); PyJWT HS256/JWKS verification; repository interfaces; foundational schema only | Accepted | Refines ADR-001 implementation detail |
 | [ADR-010](docs/adr/ADR-010-knowledge-schema.md) | 2026-11-20 | Full knowledge/trace/conversation schema in one reviewed migration; pgvector 384-d; invoker retrieval functions | Accepted (deployment pending) | Implements blueprint §5 on Supabase |
-| [ADR-011](docs/adr/ADR-011-local-embeddings.md) | 2026-11-20 | Local all-MiniLM-L6-v2 embeddings (384-d, verified); OpenRouter not used for embeddings | Accepted | Confirms TD-03; documents gateway incompatibility |
+| [ADR-011](docs/adr/ADR-011-local-embeddings.md) | 2026-11-20 | Local all-MiniLM-L6-v2 embeddings (384-d, verified); OpenRouter not used for embeddings | Accepted (runtime superseded by ADR-016) | Confirms TD-03; documents gateway incompatibility |
 | [ADR-012](docs/adr/ADR-012-chunking-strategy.md) | 2026-11-20 | Paragraph-window-v1 chunking: 1200 chars / 200 overlap, exact offsets, deterministic | Accepted (values tunable in 4C) | Implements TD-12 initial values |
 | [ADR-013](docs/adr/ADR-013-hybrid-retrieval-rrf.md) | 2026-11-20 | Hybrid retrieval via RRF(k=60) over pgvector cosine + PostgreSQL FTS; floor 0.30 | Accepted | Implements FR-020/021, TD-04 |
 | [ADR-014](docs/adr/ADR-014-premium-redesign.md) | 2026-11-20 | Premium redesign: dark-first identity, landing at /, app at /app, motion + lucide + lazy Babylon hero | Accepted | Frontend-only; backend contracts preserved |
 | [ADR-015](docs/adr/ADR-015-configurable-model-provider.md) | 2026-11-22 | Configurable provider: OpenRouter (approved primary) + Google AI Studio via LLM_PROVIDER; shared OpenAI-compatible adapter | Accepted | Scope note: evaluation may run via Google; supervisor review flagged |
+| [ADR-016](docs/adr/ADR-016-onnx-embeddings-runtime.md) | 2026-12-06 | ONNX Runtime (fastembed) for local all-MiniLM-L6-v2 embeddings; identical 384-d vectors, 253 MB vs 571 MB peak RSS | Accepted | No — runtime refinement of ADR-011; enables 512 MB free hosting |
 
 ## Decisions deferred (tracked, not yet made)
 

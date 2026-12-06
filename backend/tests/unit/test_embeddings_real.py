@@ -1,9 +1,10 @@
 """End-to-end pipeline test with the REAL local embedding model (Phase 2C gate).
 
-Marked `slow`: loads sentence-transformers (CPU). Verifies the actual
-embedding adapter produces 384-d normalized vectors and that a real document
-flows through extraction → chunking → embedding with provenance intact.
-No database: persistence mechanics are covered by unit fakes + integration.
+Marked `slow`: loads the ONNX embedding model (CPU, ADR-016). Verifies the
+actual embedding adapter produces 384-d normalized vectors and that a real
+document flows through extraction → chunking → embedding with provenance
+intact. No database: persistence mechanics are covered by unit fakes +
+integration.
 """
 
 from __future__ import annotations

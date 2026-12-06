@@ -1,7 +1,9 @@
 # ADR-011 — Local embeddings (all-MiniLM-L6-v2), not OpenRouter
 
 - **Date:** 2026-11-20
-- **Status:** Accepted (Phase 2C); model verified locally
+- **Status:** Accepted (Phase 2C); model verified locally. Runtime superseded by
+  [ADR-016](ADR-016-onnx-embeddings-runtime.md) (ONNX instead of torch; same model,
+  same vectors).
 
 ## Context
 

@@ -10,6 +10,25 @@ product increment; the project does not use semantic-release automation.
 
 ## [Unreleased]
 
+### Changed — ONNX embedding runtime (2026-12-06)
+
+- `LocalEmbedder` now runs all-MiniLM-L6-v2 on ONNX Runtime via `fastembed`
+  0.9 instead of torch/sentence-transformers (ADR-016). Measured on this
+  machine: peak RSS 253 MB vs 571 MB, identical vectors (cosine 1.0, max
+  element difference 0.0) — stored vectors stay compatible, no reindex.
+- `backend/uv.lock` drops torch and the CUDA/NVIDIA wheels; deployment
+  Dockerfiles pre-download the ONNX weights into `FASTEMBED_CACHE_PATH`.
+- Not yet verified on a 512 MB host: ONNX makes that tier plausible, not
+  guaranteed.
+
+### Added — Free hosting tooling (2026-12-06)
+
+- `render.yaml` Blueprint: free Docker backend + static frontend on Render.
+- `deploy/render/Dockerfile`: Render-compatible image listening on `$PORT`.
+- `.github/workflows/keepalive.yml`: scheduled `/health` ping (public repos).
+- `docs/DEPLOYMENT_GUIDE.md`: free-tier setup, cron keep-alive, and the
+  512 MB memory limitation. No deployment was performed; unverified until run.
+
 ### Added — Final report milestone (2026-11-23)
 
 - Authoritative evaluation run 3 (`evaluation_report_final.json`, git 2b188d0):

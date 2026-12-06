@@ -45,10 +45,11 @@ is synthetic. Paid tiers / OpenRouter avoid this depending on provider terms.
   output as `invalid_model_output` (never silently accepted).
 
 ## Embeddings are separate
-Local `sentence-transformers/all-MiniLM-L6-v2` (384-d). NOT OpenRouter (its API
-is chat-completions; no compatible embeddings endpoint for this model). Changing
-the embedding model requires a new migration (dimensions) + explicit reindex;
-vectors from different models are never mixed (model-scoped search).
+Local `sentence-transformers/all-MiniLM-L6-v2` (384-d) executed by ONNX Runtime via
+`fastembed` (ADR-016). NOT OpenRouter (its API is chat-completions; no compatible
+embeddings endpoint for this model). Changing the embedding model requires a new
+migration (dimensions) + explicit reindex; vectors from different models are never
+mixed (model-scoped search).
 
 ## Failure behaviour
 - No model configured → `model_not_configured` (no silent fallback).
