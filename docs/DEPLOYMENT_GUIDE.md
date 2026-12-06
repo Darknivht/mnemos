@@ -35,6 +35,35 @@ No microservices, no queues (not justified at prototype scale).
 - Supabase free tier pauses after inactivity; verify limits vs corpus size.
 - Backups: Supabase managed; migrations are the schema source of truth.
 
+## Free hosting (Render) + keep-alive cron
+
+`render.yaml` defines the free plan: `mnemos-api` (Docker, `deploy/render/Dockerfile`)
+and `mnemos-web` (static SPA). Supabase remains the database. Free web services
+sleep after 15 minutes without traffic, so a cron pings `/health` every 10 minutes.
+
+1. Push the repository to GitHub, then in Render: **New → Blueprint** and select it.
+2. Enter the `sync: false` secrets when prompted (Supabase keys, OpenRouter key,
+   model id). Set `FRONTEND_URL` / `VITE_API_BASE_PATH` if the service names differ.
+3. Create a free HTTP cron at **cron-job.org** (or an UptimeRobot monitor, 5-min
+   interval) targeting `https://<api-host>/health`. On a **public** repository,
+   `.github/workflows/keepalive.yml` does the same after you set the
+   `MNEMOS_HEALTH_URL` Actions variable. GitHub's cron is best-effort and is
+   disabled after 60 days without repository activity; on a **private**
+   repository the 10-minute schedule exceeds the free Actions minutes.
+4. Verify from outside: `/health` returns ok, login works, upload → ask returns
+   cited evidence.
+
+Known limits of the free plan:
+
+- 512 MB RAM / 0.1 CPU: the embedding stack runs on ONNX Runtime (~253 MB peak
+  measured, ADR-016) leaving room for FastAPI + Supabase, but 512 MB stays tight.
+  If the service is killed for memory, use a free host with more RAM (Hugging Face
+  Spaces free CPU, Oracle Always Free VM). Cron keeps the service awake; it cannot
+  add memory.
+- Sleep/cold start still occurs after deploys and after cron gaps; first request
+  may take ~30-60 s.
+- The static frontend and Supabase free tier have their own limits.
+
 ## Verification after deploy
 
 - `GET /health` → ok, integrations configured.
