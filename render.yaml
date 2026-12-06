@@ -25,6 +25,8 @@ services:
     envVars:
       - key: APP_ENV
         value: production
+      - key: LOG_LEVEL
+        value: INFO
       - key: FRONTEND_URL
         value: https://mnemos-web.onrender.com
       - key: SUPABASE_URL
@@ -35,10 +37,38 @@ services:
         sync: false
       - key: SUPABASE_JWT_SECRET
         sync: false
+      # Provider selection (ADR-015): openrouter | google. Change in the
+      # dashboard to use Google AI Studio (Gemini) instead.
+      - key: LLM_PROVIDER
+        value: openrouter
       - key: OPENROUTER_API_KEY
         sync: false
+      - key: OPENROUTER_BASE_URL
+        value: https://openrouter.ai/api/v1
       - key: OPENROUTER_MODEL_DEFAULT
         sync: false
+      - key: OPENROUTER_MODEL_RETRIEVAL
+        sync: false
+      - key: OPENROUTER_MODEL_MEMORY
+        sync: false
+      - key: OPENROUTER_MODEL_VERIFICATION
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GOOGLE_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: GOOGLE_MODEL_DEFAULT
+        sync: false
+      - key: GOOGLE_MODEL_RETRIEVAL
+        sync: false
+      - key: GOOGLE_MODEL_MEMORY
+        sync: false
+      - key: GOOGLE_MODEL_VERIFICATION
+        sync: false
+      - key: OPENROUTER_TIMEOUT_SECONDS
+        value: "60"
+      - key: OPENROUTER_MAX_RETRIES
+        value: "3"
 
   - type: web
     name: mnemos-web
