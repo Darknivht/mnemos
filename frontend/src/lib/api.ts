@@ -70,6 +70,11 @@ export class ApiClient {
    */
   constructor(private readonly basePath: string = "") {}
 
+  /** Absolute URL for a backend path (base origin prefix + path). */
+  url(path: string): string {
+    return `${this.basePath}${path}`;
+  }
+
   async request<T>(path: string, options: RequestOptions = {}): Promise<T> {
     const { method = "GET", body, timeoutMs = DEFAULT_TIMEOUT_MS, signal, authToken } = options;
 
@@ -84,7 +89,7 @@ export class ApiClient {
 
     let response: Response;
     try {
-      response = await fetch(`${this.basePath}${path}`, {
+      response = await fetch(this.url(path), {
         method,
         headers,
         body: body !== undefined ? JSON.stringify(body) : undefined,

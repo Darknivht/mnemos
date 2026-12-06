@@ -45,11 +45,17 @@ export class KnowledgeApi {
     const form = new FormData();
     form.append("file", file);
     form.append("media_type", file.type || "");
-    const response = await fetch(`/api/v1/workspaces/${workspaceId}/sources/upload`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${this.token}`, Accept: "application/json" },
-      body: form,
-    });
+    // Use the client's configured base origin (VITE_API_BASE_PATH): a bare
+    // relative path would hit the static frontend host and be answered by the
+    // SPA rewrite with index.html (HTTP 200), silently losing the upload.
+    const response = await fetch(
+      this.client.url(`/api/v1/workspaces/${workspaceId}/sources/upload`),
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${this.token}`, Accept: "application/json" },
+        body: form,
+      },
+    );
     const requestId = response.headers.get("X-Request-ID") ?? "-";
     const text = await response.text();
     let payload: unknown;
